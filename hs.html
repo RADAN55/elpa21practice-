@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELPA21 Simulation &middot; Grade Band 9&ndash;12 &middot; Blueprint Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2761;--gold:#C9A227;--ink:#0E1330;--paper:#F1F3F8;--surface:#FFF;--slate:#5B6486;--line:#D6DBE8;--correct:#1F6F5C;--incorrect:#A8412F;--owed:#B5761C;--display:'Fraunces',Georgia,serif;--body:'Inter',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+.masthead{background:var(--navy);color:#fff}
+.mh{max-width:1000px;margin:0 auto;padding:22px 20px 20px}
+.brandline{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.brandline .rule{flex:1;height:1px;background:rgba(201,162,39,.4)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(26px,5vw,38px);line-height:1.08;margin:12px 0 6px;letter-spacing:-.01em}
+.sub{color:#B9C0DC;font-size:14.5px;margin:0;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.bar .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8E97C0}
+.tg{background:transparent;border:1px solid rgba(255,255,255,.28);color:#DDE1F2;font-family:var(--body);font-size:13px;font-weight:500;padding:6px 13px;cursor:pointer;border-radius:2px;transition:.15s}
+.tg:hover{border-color:var(--gold);color:#fff}
+.tg[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1A1B10;font-weight:700}
+.note{font-size:12.5px;color:#9FA8CC;margin:10px 0 0;max-width:76ch}
+.bp{background:var(--surface);border:1px solid var(--line);margin-top:-26px;position:relative;z-index:2;box-shadow:0 2px 14px rgba(30,39,97,.07)}
+.bph{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;padding:16px 20px 0}
+.bpt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);font-weight:600}
+.bpn{font-size:12.5px;color:var(--slate);max-width:52ch}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);margin-top:16px}
+.dc{background:var(--surface);padding:14px 18px 16px}
+.dc .dn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dc .dl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);font-weight:700}
+.dc .dv{font-family:var(--display);font-size:26px;font-weight:600;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.dc .dm{font-size:11.5px;color:var(--slate);margin-top:3px;font-variant-numeric:tabular-nums}
+.meter{height:7px;background:#EDEFF6;margin-top:9px;position:relative;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--navy);transition:width .45s}
+.meter u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--gold)}
+.det{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;background:#FAFBFD}
+.det .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:700}
+.det .v{font-family:var(--display);font-size:22px;font-weight:600;color:var(--navy)}
+.det .w{font-size:12.5px;color:var(--slate);flex:1;min-width:220px}
+.nav{display:flex;margin-top:24px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.nb{background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;font-family:var(--body);font-size:14px;font-weight:600;color:var(--slate);padding:10px 15px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.nb:hover:not(:disabled){color:var(--navy)}
+.nb:disabled{opacity:.4;cursor:not-allowed}
+.nb[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--gold)}
+.cnt{font-size:11px;font-weight:700;color:var(--slate);background:#E6E9F2;padding:1px 6px;border-radius:2px;font-variant-numeric:tabular-nums}
+.nb[aria-selected="true"] .cnt{background:var(--navy);color:#fff}
+.cnt.owe{background:#FBEFD9;color:var(--owed)}
+.cnt.ok{background:#E4F1EC;color:var(--correct)}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--navy);color:#fff;padding:11px 18px;margin-top:22px}
+.fbar .s1{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.fbar .s2{font-size:13px;color:#C3C9E4;font-variant-numeric:tabular-nums}
+.fbar .cd{font-family:var(--display);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.fbar .cd.low{color:#F0B4A6}
+.trk{height:4px;background:rgba(255,255,255,.18)}.trk i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.card{background:var(--surface);border:1px solid var(--line);padding:24px;margin-top:22px}
+.eb{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--slate);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.eb .tk{color:var(--navy)}.eb .dt{color:var(--line)}
+.bg{padding:2px 8px;letter-spacing:.09em}
+.bg.r{background:#FBEFD9;color:var(--owed)}.bg.n{background:#E6E9F2;color:var(--slate)}.bg.f{background:var(--gold);color:#1A1B10}
+.bg.p{background:#E9EDF7;color:var(--navy)}
+h2.pr{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.32;margin:0 0 14px}
+.figure{margin:0 0 18px;border:1px solid var(--line);background:#fff}
+.figure svg{display:block;width:100%;height:auto}
+.figure figcaption{font-size:12px;color:var(--slate);padding:8px 12px;border-top:1px solid var(--line);background:#FAFBFD}
+.stim{background:#F7F8FC;border-left:3px solid var(--gold);padding:15px 18px;margin:0 0 18px;font-size:15.5px;line-height:1.65}
+.stim p{margin:0 0 11px}.stim p:last-child{margin-bottom:0}
+.sp{font-weight:700;color:var(--navy)}
+.ac{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.btn{font-family:var(--body);font-size:14px;font-weight:600;padding:9px 17px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:2px;transition:.15s}
+.btn:hover:not(:disabled){background:#161d4c}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.g{background:transparent;color:var(--navy)}.btn.g:hover:not(:disabled){background:#EBEEF7}
+.btn.y{background:var(--gold);border-color:var(--gold);color:#1A1B10}.btn.y:hover:not(:disabled){background:#b8931f}
+.btn.w{background:transparent;border-color:var(--owed);color:var(--owed)}.btn.w:hover:not(:disabled){background:#FBEFD9}
+.btn.s{font-size:12.5px;padding:6px 12px}
+.pl{font-size:12.5px;color:var(--slate)}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);padding:12px 15px;font-family:var(--body);font-size:15px;color:var(--ink);cursor:pointer;border-radius:2px}
+.opt:hover:not(:disabled){border-color:var(--navy);background:#F6F7FC}
+.opt:disabled{cursor:default}
+.opt .mk{flex:none;width:23px;height:23px;border:1px solid var(--slate);border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--slate)}
+.opt.sel{border-color:var(--navy);background:#F0F3FB}.opt.sel .mk{background:var(--navy);border-color:var(--navy);color:#fff}
+.opt.ri{border-color:var(--correct);background:#F1F8F5}.opt.ri .mk{background:var(--correct);border-color:var(--correct);color:#fff}
+.opt.wr{border-color:var(--incorrect);background:#FDF4F2}.opt.wr .mk{background:var(--incorrect);border-color:var(--incorrect);color:#fff}
+.fb{margin-top:15px;padding:13px 16px;border:1px solid var(--line);background:#F7F8FC;font-size:14.5px}
+.fb .tg2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:5px}
+.fb.ok{border-color:#BEDDD0;background:#F1F8F5}.fb.ok .tg2{color:var(--correct)}
+.fb.no{border-color:#E8C4BB;background:#FDF4F2}.fb.no .tg2{color:var(--incorrect)}
+.fb.ow{border-color:#E8D2A8;background:#FDF8EC}.fb.ow .tg2{color:var(--owed)}
+.gb{background:#FBF6E6;border-color:#E8D9A8;margin:0 0 18px}.gb .tg2{color:#8A6E12}
+.sf{background:#EEF3FA;border:1px dashed #A9BDD8;padding:12px 15px;margin:0 0 18px;font-size:14px}
+.sf b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:5px}
+textarea{width:100%;min-height:140px;padding:12px 14px;font-family:var(--body);font-size:15px;line-height:1.6;border:1px solid var(--line);border-radius:2px;resize:vertical;color:var(--ink);background:var(--surface)}
+textarea:focus{outline:2px solid var(--navy);outline-offset:1px}
+.mt{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--slate);margin-top:6px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.mt .sh{color:var(--owed);font-weight:600}
+.rub{border:1px solid var(--line);margin-top:18px}
+.rub h3{margin:0;padding:10px 16px;font-family:var(--body);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--navy);font-weight:600}
+.rl{display:flex;gap:13px;padding:10px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.rl:last-child{border-bottom:none}
+.rl .n{flex:none;width:23px;height:23px;background:#EDEFF6;color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:13px;border-radius:2px}
+.rl .d{font-size:13.5px}
+.rl.on{background:#FBF6E6}.rl.on .n{background:var(--gold);color:#1A1B10}
+.rl.lo{opacity:.62}
+.rs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px}
+.rs .lbl{font-size:12.5px;color:var(--slate);font-weight:600}
+.sb{width:38px;height:38px;border:1px solid var(--line);background:var(--surface);font-family:var(--body);font-weight:700;font-size:15px;color:var(--navy);cursor:pointer;border-radius:2px}
+.sb:hover:not(:disabled){border-color:var(--navy)}.sb:disabled{opacity:.4;cursor:not-allowed}
+.sb[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.anch{margin-top:15px;border:1px dashed var(--line);padding:14px 16px;background:#FCFCFE}
+.anch .tg2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold);display:block;margin-bottom:6px}
+.anch p{margin:0;font-size:14.5px;line-height:1.65}
+.tm{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}
+.ck{font-family:var(--display);font-size:32px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1;min-width:70px}
+.ph{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--slate)}
+.ph.live{color:var(--incorrect)}
+.pg{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
+.pg .ps{font-size:12.5px;color:var(--slate);font-variant-numeric:tabular-nums}
+.pg .ps b{color:var(--owed)}
+table.data{border-collapse:collapse;width:100%;font-size:14.5px}
+table.data th,table.data td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+table.data th{background:var(--navy);color:#fff;font-weight:600;font-size:12.5px}
+table.data td.num{text-align:right;font-variant-numeric:tabular-nums}
+.rep{background:var(--surface);border:1px solid var(--line);padding:26px;margin-top:22px}
+.rep h2{font-family:var(--display);font-size:26px;font-weight:600;margin:0 0 6px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:20px 0}
+.rc{background:var(--surface);padding:14px 16px}
+.rc .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);font-weight:600}
+.rc .v{font-family:var(--display);font-size:27px;font-weight:600;color:var(--navy);line-height:1.1;margin-top:3px}
+.rc .s{font-size:12.5px;color:var(--slate);margin-top:2px}
+.nx{border-left:3px solid var(--gold);padding:2px 0 2px 15px;margin:16px 0}
+.nx li{font-size:14.5px;margin-bottom:8px}
+.rev{border:1px solid var(--line);margin-top:18px}
+.rev h3{margin:0;padding:10px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--navy);font-weight:600}
+.rr{padding:11px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.rr:last-child{border-bottom:none}
+.rh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.pill{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;padding:2px 7px}
+.pill.ok{background:#E4F1EC;color:var(--correct)}.pill.no{background:#FBE9E5;color:var(--incorrect)}
+.pill.sk{background:#EDEFF6;color:var(--slate)}.pill.fl{background:#FBEFD9;color:var(--owed)}
+.rq{font-weight:600}.rw{color:var(--slate);font-size:13.5px;margin-top:4px}
+.foot{font-size:12.5px;color:var(--slate);margin-top:26px;padding-top:16px;border-top:1px solid var(--line);max-width:80ch}
+.foot a{color:var(--navy)}
+.streak{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--slate);border:1px solid var(--line);padding:3px 11px;border-radius:20px;background:#fff;transition:.25s}
+.streak.hot{background:var(--gold);border-color:var(--gold);color:#1A1B10}
+.streak b{font-variant-numeric:tabular-nums;font-size:14px;font-family:var(--display)}
+.card{position:relative;overflow:hidden}
+.pop{position:absolute;right:24px;top:58px;font-family:var(--display);font-weight:700;font-size:26px;color:var(--correct);animation:rise 1.1s cubic-bezier(.2,.7,.3,1) forwards;pointer-events:none;z-index:5}
+@keyframes rise{0%{opacity:0;transform:translateY(10px) scale(.85)}18%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-34px) scale(1)}}
+.board{padding:13px 20px 15px;border-top:1px solid var(--line);background:#FAFBFD}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.bhead span:first-child{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--slate);font-weight:700}
+.bhead span:last-child{font-size:11.5px;color:var(--slate);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{width:30px;height:9px;border-radius:2px;background:#E2E6F0;border:1px solid var(--line);transition:background .35s,border-color .35s;cursor:default}
+.chip.part{border-color:#9FA9C8}
+.chip.done{background:var(--gold);border-color:#A8871E}
+.hidden{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){.card{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="mh">
+  <div class="brandline"><span>Many Voices &middot; One Storm</span><span class="rule"></span><span>EL Publishing</span></div>
+  <h1>ELPA21 Simulation &middot; Grade Band 9&ndash;12</h1>
+  <p class="sub">Built to the published operational blueprint: <strong>31 tasks, 116 score points</strong> across Listening, Reading, Writing, and Speaking. All items, passages, and illustrations are original.</p>
+  <div class="bar">
+    <span class="lbl">Mode</span>
+    <button class="tg" id="mP" aria-pressed="true">Practice &middot; gated</button>
+    <button class="tg" id="mF" aria-pressed="false">Form &middot; full blueprint</button>
+    <span class="lbl" style="margin-left:14px">Supports</span>
+    <button class="tg" id="sOn" aria-pressed="true">On</button>
+    <button class="tg" id="sOff" aria-pressed="false">Off</button>
+    <span class="lbl" style="margin-left:14px">Pacing clock</span>
+    <button class="tg" id="tOff" aria-pressed="true">Off</button>
+    <button class="tg" id="tOn" aria-pressed="false">On</button>
+  </div>
+  <p class="note" id="note"></p>
+</div></header>
+
+<div class="wrap">
+  <section class="bp" aria-label="Blueprint coverage">
+    <div class="bph">
+      <span class="bpt">Blueprint coverage &middot; score points earned</span>
+      <span class="bpn">ELPA21 is conjunctive: the overall determination is set by the <strong>weakest</strong> domain. The gold tick on each meter marks the Level 4 threshold.</span>
+    </div>
+    <div class="grid4" id="grid"></div>
+    <div class="det"><span class="k">Overall</span><span class="v" id="dv">Not yet scored</span><span class="w" id="dw">Earn points in every domain to generate a determination.</span><span class="streak" id="stk">Streak <b>0</b></span></div>
+    <div class="board" id="board"></div>
+  </section>
+  <nav class="nav" id="nav" role="tablist" aria-label="Domains"></nav>
+  <div id="fbar"></div>
+  <main id="stage"></main>
+  <p class="foot">Blueprint counts are taken from the ELPA21 Assessment Framework, Table 5.1 (operational summative test blueprints by grade band and domain). Task-type names come from Table 5.2. Item content is entirely original &mdash; no secure ELPA21 material is reproduced, and none of these are real test questions. Results are an instructional estimate only. Note that the operational ELPA21 is <strong>untimed</strong>; the pacing clock here is a practice aid and is off by default.</p>
+</div>
+
+<script>
+/* ================= FIGURES ================= */
+var SKIN=["#C68642","#8D5524","#E0AC69","#7A4A21","#F0C297"];
+function fg(x,y,sh,si,o){o=o||{};var sk=SKIN[si%5],pa=o.pants||"#39406B",ha=o.hair||"#241F2B",s="<g>";
+ if(o.pack)s+='<rect x="'+(x-26)+'" y="'+(y+16)+'" width="15" height="30" rx="5" fill="'+o.pack+'"/>';
+ s+='<rect x="'+(x-12)+'" y="'+(y+50)+'" width="10" height="'+(o.sit?20:32)+'" rx="2" fill="'+pa+'"/><rect x="'+(x+2)+'" y="'+(y+50)+'" width="10" height="'+(o.sit?20:32)+'" rx="2" fill="'+pa+'"/>';
+ s+='<rect x="'+(x-16)+'" y="'+(y+13)+'" width="32" height="40" rx="9" fill="'+sh+'"/>';
+ s+='<rect x="'+(x-23)+'" y="'+(y+17)+'" width="8" height="'+(o.armUp?20:28)+'" rx="4" fill="'+sh+'"/><rect x="'+(x+15)+'" y="'+(y+17)+'" width="8" height="'+(o.armUp?20:28)+'" rx="4" fill="'+sh+'"/>';
+ s+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+sk+'"/><path d="M'+(x-12)+' '+(y-2)+' a12 12 0 0 1 24 0 z" fill="'+ha+'"/>';
+ if(o.goggles)s+='<rect x="'+(x-11)+'" y="'+(y-3)+'" width="22" height="7" rx="3" fill="#BFD8E8" stroke="#5B6486"/>';
+ if(o.hat)s+='<path d="M'+(x-16)+' '+(y-4)+' a16 12 0 0 1 32 0 z" fill="#C9A227"/><rect x="'+(x-20)+'" y="'+(y-6)+'" width="40" height="5" rx="2" fill="#A8871E"/>';
+ return s+"</g>";}
+function tt(x,y,t){return '<text x="'+x+'" y="'+y+'" font-family="Fraunces,serif" font-size="14" font-weight="600" fill="#1E2761">'+t+'</text>';}
+function lb(x,y,t,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||"start")+'" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#0E1330">'+t+'</text>';}
+
+var SC={
+busstop:{c:"Students waiting at a bus stop early in the morning.",f:function(){return '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A morning bus stop. A yellow school bus approaches while three students with backpacks wait beside a stop sign. The sun is low in the sky."><rect width="520" height="280" fill="#DDE7F2"/><circle cx="452" cy="46" r="24" fill="#F5E3B0"/><rect y="206" width="520" height="74" fill="#B8BFCC"/><rect y="200" width="520" height="7" fill="#8E96A6"/><rect y="234" width="520" height="4" fill="#EFF2F9"/><rect x="18" y="118" width="180" height="84" rx="6" fill="#E8B830"/><rect x="188" y="138" width="52" height="64" rx="5" fill="#E8B830"/><rect x="196" y="146" width="38" height="28" rx="3" fill="#BFD8E8"/><rect x="34" y="132" width="34" height="28" rx="3" fill="#BFD8E8"/><rect x="76" y="132" width="34" height="28" rx="3" fill="#BFD8E8"/><rect x="118" y="132" width="34" height="28" rx="3" fill="#BFD8E8"/><rect x="18" y="170" width="222" height="7" fill="#1E2761"/><circle cx="66" cy="204" r="16" fill="#2B2F3A"/><circle cx="206" cy="204" r="16" fill="#2B2F3A"/><text x="108" y="196" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1E2761">BUS 12</text><rect x="300" y="92" width="7" height="110" fill="#5B6486"/><rect x="278" y="80" width="52" height="30" rx="3" fill="#1E2761"/><text x="304" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#C9A227">STOP</text>'+fg(348,120,"#C0673F",0,{pack:"#1E2761"})+fg(400,120,"#2E7D8F",3,{pack:"#6B8E6B",armUp:1})+'<rect x="392" y="134" width="13" height="18" rx="2" fill="#2B2F3A"/>'+fg(452,120,"#5B6486",2,{pack:"#C9A227"})+'</svg>';}},
+
+lab:{c:"A plant growth experiment: three seedlings under a lamp, three inside a dark box.",f:function(){return '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A science experiment on a bench. On the left, three seedlings grow under a blue lamp labelled BLUE LIGHT. On the right, three shorter pale seedlings sit inside an open dark box labelled WHITE LIGHT. A ruler stands beside each group."><rect width="520" height="280" fill="#EFF2F9"/><rect y="196" width="520" height="84" fill="#DCE1EE"/><rect x="20" y="186" width="480" height="12" fill="#8E734A"/><rect x="34" y="198" width="10" height="48" fill="#6B5537"/><rect x="476" y="198" width="10" height="48" fill="#6B5537"/><rect x="46" y="30" width="180" height="14" rx="4" fill="#4A5163"/><path d="M96 44 L176 44 L166 66 L106 66 Z" fill="#5E6B8F"/><g opacity=".5"><path d="M110 66 L100 178 L172 178 L162 66 Z" fill="#7FA8E0"/></g><text x="136" y="24" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#1E2761">BLUE LIGHT</text><rect x="296" y="30" width="180" height="14" rx="4" fill="#4A5163"/><path d="M346 44 L426 44 L416 66 L356 66 Z" fill="#D8DEEA"/><g opacity=".45"><path d="M360 66 L350 178 L422 178 L412 66 Z" fill="#F2F5F9"/></g><text x="386" y="24" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#1E2761">WHITE LIGHT</text><g>'+[70,116,162].map(function(x,i){return '<rect x="'+(x-15)+'" y="160" width="30" height="26" rx="3" fill="#B0673F"/><rect x="'+(x-1)+'" y="'+(112+i*4)+'" width="3" height="50" fill="#3F7A3F"/><ellipse cx="'+(x-11)+'" cy="'+(118+i*4)+'" rx="11" ry="5" fill="#4E9B4E"/><ellipse cx="'+(x+11)+'" cy="'+(128+i*4)+'" rx="11" ry="5" fill="#4E9B4E"/>';}).join("")+'</g><g>'+[320,366,412].map(function(x,i){return '<rect x="'+(x-15)+'" y="160" width="30" height="26" rx="3" fill="#B0673F"/><rect x="'+(x-1)+'" y="'+(136+i*3)+'" width="3" height="26" fill="#8FBF8F"/><ellipse cx="'+(x-9)+'" cy="'+(140+i*3)+'" rx="9" ry="4" fill="#C3DCC3"/><ellipse cx="'+(x+9)+'" cy="'+(148+i*3)+'" rx="9" ry="4" fill="#C3DCC3"/>';}).join("")+'</g><rect x="228" y="96" width="9" height="90" fill="#F2E3B0" stroke="#8E734A"/><g stroke="#8E734A" stroke-width="1">'+[0,1,2,3,4,5].map(function(i){return '<line x1="228" y1="'+(102+i*14)+'" x2="237" y2="'+(102+i*14)+'"/>';}).join("")+'</g><rect x="478" y="96" width="9" height="90" fill="#F2E3B0" stroke="#8E734A"/></svg>';}},
+
+kudzu:{c:"Kudzu vine covering a fence and an abandoned shed.",f:function(){return '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A thick green vine has grown over a wooden fence and completely buried a small abandoned shed, leaving only the roof line and one dark window visible. Bare fence posts stand at the far right where the vine has not reached yet."><rect width="520" height="280" fill="#DCE7F0"/><rect y="212" width="520" height="68" fill="#8FA36B"/><g fill="#6B5537">'+[300,352,404,456].map(function(x){return '<rect x="'+x+'" y="150" width="9" height="64"/>';}).join("")+'<rect x="296" y="164" width="170" height="6"/><rect x="296" y="188" width="170" height="6"/></g><path d="M40 200 L40 120 L150 74 L260 120 L260 200 Z" fill="#8E734A"/><path d="M28 124 L150 66 L272 124 L262 132 L150 78 L38 132 Z" fill="#5E4C38"/><rect x="176" y="140" width="42" height="46" fill="#2B2F3A"/><g fill="#4E8B4E"><path d="M20 210 C40 150 90 120 150 108 C210 120 262 150 282 210 Z"/><path d="M0 214 C30 176 70 190 96 214 Z"/><path d="M240 214 C270 172 316 186 340 214 Z"/></g><g fill="#3F7A3F">'+[[60,150],[100,124],[140,112],[184,118],[224,134],[258,160],[38,182],[286,186],[318,200],[76,190],[160,150],[212,168]].map(function(p){return '<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="17" ry="10"/>';}).join("")+'</g><g fill="#5FA35F">'+[[80,140],[122,132],[168,136],[206,150],[52,166],[246,178],[300,206]].map(function(p){return '<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="13" ry="7"/>';}).join("")+'</g><g stroke="#3F7A3F" stroke-width="3" fill="none"><path d="M300 200 C312 178 296 166 308 152"/><path d="M340 206 C352 190 338 178 348 166"/></g></svg>';}},
+
+mito:{c:"Diagram of a mitochondrion, where the cell produces ATP.",f:function(){return '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A labeled mitochondrion diagram. A smooth outer membrane surrounds a folded inner membrane. The folds are labelled cristae and the space around them is the matrix. Arrows show sugar and oxygen entering on the left and A T P leaving on the right."><rect width="520" height="280" fill="#FBFCFE"/>'+tt(16,24,"Mitochondrion \u00b7 where the cell makes ATP")+'<ellipse cx="260" cy="150" rx="164" ry="86" fill="#C0673F"/><ellipse cx="260" cy="150" rx="152" ry="75" fill="#E4A98A"/><path d="M124 150 C150 106 176 194 202 118 C228 190 254 108 280 186 C306 112 332 192 358 126 C378 158 388 142 396 150" stroke="#A8412F" stroke-width="9" fill="none" stroke-linecap="round"/><g stroke="#5B6486" stroke-width="1.4"><line x1="152" y1="80" x2="96" y2="52"/><line x1="200" y1="126" x2="140" y2="238"/><line x1="300" y1="168" x2="356" y2="240"/></g>'+lb(92,48,"Outer membrane","end")+lb(136,252,"Cristae (inner folds)","end")+lb(362,254,"Matrix")+'<g stroke="#1E2761" stroke-width="2.6" fill="none" marker-end="url(#a2)"><path d="M18 118 L84 138"/><path d="M18 186 L84 164"/><path d="M436 150 L502 150"/></g><defs><marker id="a2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#1E2761"/></marker></defs>'+lb(18,110,"sugar")+lb(18,206,"oxygen")+'<text x="450" y="140" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1E2761">ATP</text></svg>';}},
+
+debate:{c:"Two students debating at podiums while a moderator keeps time.",f:function(){return '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A classroom debate. Two students stand at podiums facing each other with one hand raised. A moderator sits at a small table between them holding a timer. A banner on the wall reads SHOULD SCHOOL START LATER?"><rect width="520" height="280" fill="#EFF2F9"/><rect y="212" width="520" height="68" fill="#CBD2E0"/><rect x="110" y="20" width="300" height="40" rx="4" fill="#1E2761"/><text x="260" y="46" text-anchor="middle" font-family="Fraunces,serif" font-size="16" font-weight="600" fill="#C9A227">SHOULD SCHOOL START LATER?</text><rect x="46" y="150" width="86" height="62" rx="3" fill="#8E734A"/><rect x="42" y="142" width="94" height="12" rx="3" fill="#6B5537"/>'+fg(89,86,"#2E7D8F",2,{armUp:1})+'<rect x="388" y="150" width="86" height="62" rx="3" fill="#8E734A"/><rect x="384" y="142" width="94" height="12" rx="3" fill="#6B5537"/>'+fg(431,86,"#C0673F",4,{armUp:1})+'<rect x="206" y="178" width="108" height="10" rx="2" fill="#7A6349"/><rect x="214" y="188" width="9" height="26" fill="#5E4C38"/><rect x="298" y="188" width="9" height="26" fill="#5E4C38"/>'+fg(260,116,"#1E2761",1,{sit:1})+'<circle cx="292" cy="164" r="11" fill="#fff" stroke="#5B6486" stroke-width="2"/><line x1="292" y1="164" x2="292" y2="157" stroke="#1E2761" stroke-width="2" stroke-linecap="round"/><g stroke="#8E96A6" stroke-width="2.5" stroke-linecap="round"><path d="M140 96 q14 -10 28 0"/><path d="M380 96 q-14 -10 -28 0"/></g></svg>';}},
+
+garden:{c:"A small backyard vegetable garden in late summer.",f:function(){return '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A small backyard garden. Three neat rows of staked tomato plants heavy with red fruit grow in dark soil, bounded by a low wooden edge. An older person in a sun hat kneels at the end of the nearest row with a basket."><rect width="520" height="280" fill="#CFE3F2"/><rect y="120" width="520" height="160" fill="#93B471"/><g><rect x="40" y="150" width="440" height="112" rx="4" fill="#6B5537"/><rect x="52" y="160" width="416" height="92" fill="#4A3928"/></g>'+[186,210,238].map(function(y,r){return '<g>'+[90,150,210,270,330,390].map(function(x){return '<rect x="'+(x-2)+'" y="'+(y-46)+'" width="4" height="48" fill="#8E734A"/><ellipse cx="'+x+'" cy="'+(y-34)+'" rx="20" ry="13" fill="'+(r===2?"#3F7A3F":"#4E9B4E")+'"/><circle cx="'+(x-9)+'" cy="'+(y-30)+'" r="5" fill="#C0392B"/><circle cx="'+(x+8)+'" cy="'+(y-38)+'" r="4" fill="#D9534F"/>';}).join("")+'</g>';}).join("")+'<g>'+fg(452,168,"#7FA8C4",1,{sit:1,pants:"#5B6486"})+'<path d="M434 158 a18 8 0 0 1 36 0 z" fill="#E8D8A8"/><ellipse cx="452" cy="160" rx="26" ry="5" fill="#E8D8A8"/></g><rect x="404" y="216" width="34" height="22" rx="3" fill="#B08A55"/><circle cx="412" cy="216" r="4" fill="#C0392B"/><circle cx="424" cy="214" r="4" fill="#C0392B"/></svg>';}},
+
+notebook:{c:"A page from a student's notebook, slid across a table.",f:function(){return '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An open spiral notebook on a table. In careful block capitals a student has listed teachers names beside the number of days each took to learn to say her name correctly. The final line reads MR ALVAREZ, first day."><rect width="520" height="280" fill="#C8BFAE"/><rect x="52" y="18" width="416" height="248" rx="6" fill="#FBFAF5" stroke="#D8D2C4" stroke-width="2"/><rect x="52" y="18" width="26" height="248" rx="6" fill="#EFEBE0"/><g stroke="#B9B2A2" stroke-width="3">'+[42,78,114,150,186,222].map(function(y){return '<line x1="58" y1="'+y+'" x2="86" y2="'+y+'"/>';}).join("")+'</g><line x1="104" y1="18" x2="104" y2="266" stroke="#D9A7A7" stroke-width="2"/><g stroke="#D8E0EA" stroke-width="1.4">'+[70,100,130,160,190,220,250].map(function(y){return '<line x1="104" y1="'+y+'" x2="452" y2="'+y+'"/>';}).join("")+'</g><g font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#2B3557" letter-spacing="1.5"><text x="120" y="52">WHO GOT IT RIGHT \u2014 AND WHEN</text></g><g font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#3B4670" letter-spacing="1"><text x="120" y="94">MS. HALE</text><text x="392" y="94" text-anchor="end">31 DAYS</text><text x="120" y="124">MR. DUNN</text><text x="392" y="124" text-anchor="end">17 DAYS</text><text x="120" y="154">COACH PIERCE</text><text x="392" y="154" text-anchor="end">NEVER</text><text x="120" y="184">MS. OKAFOR</text><text x="392" y="184" text-anchor="end">4 DAYS</text></g><line x1="120" y1="202" x2="400" y2="202" stroke="#8E96A6" stroke-width="1.6"/><g font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#1E2761" letter-spacing="1"><text x="120" y="230">MR. ALVAREZ</text><text x="392" y="230" text-anchor="end">FIRST DAY</text></g></svg>';}},
+
+phone:{c:"A phone showing a new voicemail from the school nurse.",f:function(){return '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A mobile phone screen showing one new voicemail from Laurel High School Health Office, received at eleven oh four a.m., one minute twelve seconds long, with play and call back buttons."><rect width="520" height="280" fill="#E7EAF2"/><rect x="166" y="12" width="188" height="256" rx="22" fill="#2B2F3A"/><rect x="176" y="34" width="168" height="212" rx="6" fill="#F7F8FC"/><rect x="234" y="20" width="52" height="7" rx="4" fill="#4A5163"/><rect x="176" y="34" width="168" height="30" fill="#1E2761"/><text x="260" y="54" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#C9A227">VOICEMAIL</text><circle cx="200" cy="92" r="15" fill="#C9A227"/><path d="M194 86 l0 12 l11 -6 z" fill="#1A1B10"/><g font-family="Inter,sans-serif" fill="#0E1330"><text x="224" y="88" font-size="11" font-weight="700">Laurel High School</text><text x="224" y="102" font-size="10" fill="#5B6486">Health Office</text><text x="224" y="118" font-size="10" fill="#5B6486">11:04 a.m. \u00b7 1:12</text></g><rect x="192" y="136" width="136" height="3" rx="2" fill="#C3CAD9"/><rect x="192" y="136" width="42" height="3" rx="2" fill="#1E2761"/><circle cx="234" cy="137" r="5" fill="#1E2761"/><g font-family="Inter,sans-serif" font-size="9" fill="#5B6486"><text x="192" y="154">0:24</text><text x="328" y="154" text-anchor="end">1:12</text></g><rect x="192" y="170" width="64" height="26" rx="13" fill="#1E2761"/><text x="224" y="187" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">PLAY</text><rect x="264" y="170" width="64" height="26" rx="13" fill="#fff" stroke="#1E2761" stroke-width="1.5"/><text x="296" y="187" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#1E2761">CALL BACK</text><rect x="192" y="212" width="136" height="20" rx="4" fill="#EDEFF6"/><text x="260" y="226" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#5B6486">555-2140</text></svg>';}},
+
+counselor:{c:"A student and a school counselor reviewing a class schedule.",f:function(){return '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A counselor office. A student sits across a desk from a counselor who points at a printed class schedule. A wall poster reads GRADUATION REQUIREMENTS and a computer monitor sits on the desk."><rect width="520" height="280" fill="#F2F1EC"/><rect y="204" width="520" height="76" fill="#D8D3C6"/><rect x="34" y="26" width="112" height="82" fill="#fff" stroke="#C9A227" stroke-width="3"/><text x="90" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#1E2761">GRADUATION</text><text x="90" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#1E2761">REQUIREMENTS</text><g fill="#C3CAD9">'+[72,82,92].map(function(y){return '<rect x="48" y="'+y+'" width="84" height="4"/>';}).join("")+'</g><rect x="120" y="166" width="284" height="12" rx="3" fill="#7A6349"/><rect x="132" y="178" width="12" height="42" fill="#5E4C38"/><rect x="380" y="178" width="12" height="42" fill="#5E4C38"/><rect x="330" y="128" width="58" height="38" rx="3" fill="#4A5163"/><rect x="335" y="133" width="48" height="28" fill="#BFD8E8"/><rect x="352" y="166" width="14" height="6" fill="#8E96A6"/><g><rect x="178" y="150" width="70" height="18" rx="2" fill="#fff" stroke="#C3CAD9"/><g stroke="#C3CAD9" stroke-width="1.4"><line x1="184" y1="156" x2="240" y2="156"/><line x1="184" y1="162" x2="222" y2="162"/></g></g>'+fg(196,96,"#2E7D8F",2,{sit:1})+fg(304,92,"#1E2761",3,{sit:1,armUp:1})+'<line x1="286" y1="128" x2="250" y2="152" stroke="#1E2761" stroke-width="3" stroke-linecap="round"/></svg>';}},
+
+email:{c:"An email from a classmate about a group presentation.",f:function(){return '<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An email inbox message from Deja Whitfield with the subject line Friday slides, question. The preview text asks which section you are covering, whether she should build the sources slide, and whether Thursday after school works. A Reply button sits at the bottom."><rect width="520" height="280" fill="#EDEFF5"/><rect x="30" y="18" width="460" height="244" rx="6" fill="#fff" stroke="#C3CAD9" stroke-width="2"/><rect x="30" y="18" width="460" height="40" rx="6" fill="#1E2761"/><text x="50" y="43" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#C9A227">INBOX \u00b7 1 unread</text><circle cx="62" cy="86" r="17" fill="#2E7D8F"/><text x="62" y="91" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#fff">DW</text><g font-family="Inter,sans-serif" fill="#0E1330"><text x="92" y="82" font-size="13" font-weight="700">Deja Whitfield</text><text x="92" y="99" font-size="11" fill="#5B6486">to me \u00b7 today, 4:12 p.m.</text><text x="466" y="82" text-anchor="end" font-size="11" fill="#5B6486">4:12 PM</text></g><line x1="50" y1="114" x2="470" y2="114" stroke="#E4E8F0" stroke-width="2"/><text x="50" y="136" font-family="Fraunces,serif" font-size="15" font-weight="600" fill="#1E2761">Friday slides \u2014 quick question</text><g font-family="Inter,sans-serif" font-size="11.5" fill="#3B4252"><text x="50" y="162">Hey \u2014 I&#39;m putting the slides together and I don&#39;t want to</text><text x="50" y="180">step on your part. Are you covering the causes or the effects?</text><text x="50" y="198">Also, should I make a slide for your sources, or will you?</text><text x="50" y="216">One more thing: can we meet Thursday after school?</text></g><rect x="50" y="230" width="76" height="24" rx="12" fill="#1E2761"/><text x="88" y="246" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">REPLY</text><rect x="134" y="230" width="76" height="24" rx="12" fill="#fff" stroke="#C3CAD9" stroke-width="1.5"/><text x="172" y="246" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#5B6486">FORWARD</text></svg>';}},
+cafeteria:{c:"A high school cafeteria during the lunch period.",f:function(){return '<svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A school cafeteria. Three students wait in line holding trays while a worker serves food behind a counter. A menu board hangs on the wall and one student eats alone at a table."><rect width="520" height="300" fill="#EFF2F9"/><rect y="196" width="520" height="104" fill="#DCE1EE"/><rect x="330" y="26" width="160" height="86" fill="#1E2761"/><text x="410" y="52" text-anchor="middle" font-family="Fraunces,serif" font-size="17" font-weight="600" fill="#C9A227">TODAY</text><rect x="348" y="64" width="124" height="5" fill="#4A5490"/><rect x="348" y="78" width="98" height="5" fill="#4A5490"/><rect x="348" y="92" width="112" height="5" fill="#4A5490"/><rect x="300" y="176" width="215" height="66" fill="#C9A227"/><rect x="300" y="168" width="215" height="10" fill="#9E7C18"/><rect x="318" y="152" width="34" height="9" rx="2" fill="#C0673F"/><rect x="362" y="152" width="34" height="9" rx="2" fill="#2E7D8F"/><rect x="406" y="152" width="34" height="9" rx="2" fill="#6B8E6B"/>'+fg(456,96,"#F4F6FB",1,{armUp:1})+'<rect x="30" y="214" width="150" height="9" fill="#8E734A"/><rect x="38" y="223" width="8" height="40" fill="#6B5537"/><rect x="164" y="223" width="8" height="40" fill="#6B5537"/>'+fg(72,150,"#2E7D8F",2,{sit:1,pack:"#C0673F"})+'<rect x="96" y="206" width="34" height="8" rx="2" fill="#E2E6F0"/>'+fg(196,132,"#C0673F",0,{pack:"#1E2761"})+fg(248,132,"#6B8E6B",3,{pack:"#5B6486"})+fg(300,132,"#5B6486",4,{pack:"#C9A227"})+'<rect y="192" width="520" height="4" fill="#C3CAD9"/></svg>';}},
+workshop:{c:"A career and technical education workshop.",f:function(){return '<svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A CTE workshop. Two students in hard hats work at a long bench; one holds a measuring tape. A pegboard of hand tools hangs on the wall and lumber is stacked on the floor."><rect width="520" height="300" fill="#EDEAE3"/><rect y="216" width="520" height="84" fill="#CFC7B8"/><rect x="300" y="24" width="196" height="112" fill="#D8DEEA" stroke="#A9B2C4" stroke-width="2"/><g fill="#4A5163"><rect x="322" y="44" width="8" height="42" rx="2"/><rect x="314" y="40" width="24" height="10" rx="2"/><rect x="360" y="44" width="7" height="46" rx="2"/><path d="M352 44 L375 44 L370 58 L357 58 Z"/><rect x="404" y="46" width="6" height="40" rx="2"/><circle cx="407" cy="44" r="9"/><rect x="444" y="42" width="30" height="8" rx="3"/><rect x="452" y="50" width="7" height="38" rx="2"/></g><rect x="314" y="98" width="168" height="5" fill="#A9B2C4"/><rect x="24" y="160" width="110" height="14" fill="#B08A55"/><rect x="24" y="176" width="110" height="14" fill="#C39A62"/><rect x="24" y="192" width="110" height="14" fill="#B08A55"/><rect x="150" y="192" width="264" height="16" rx="3" fill="#8E734A"/><rect x="164" y="208" width="14" height="54" fill="#6B5537"/><rect x="386" y="208" width="14" height="54" fill="#6B5537"/><rect x="196" y="176" width="76" height="16" rx="2" fill="#C9A227"/><rect x="296" y="180" width="40" height="12" rx="2" fill="#4A5163"/>'+fg(214,118,"#C0673F",0,{pants:"#4A5163",armUp:1,hat:1})+fg(320,118,"#2E7D8F",3,{pants:"#4A5163",armUp:1,hat:1})+'</svg>';}},
+compare:{c:"Two study environments, shown side by side.",f:function(){return '<svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two pictures side by side. Picture A shows a student alone at a library desk with a lamp and a stack of books. Picture B shows a student at a kitchen table with a television on, a phone on the table, and another person walking past."><rect width="520" height="260" fill="#fff"/><rect width="256" height="260" fill="#F4F2EC"/><rect x="264" width="256" height="260" fill="#F7EFE6"/><rect x="256" width="8" height="260" fill="#1E2761"/><rect width="256" height="26" fill="#1E2761"/><text x="128" y="18" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#C9A227">PICTURE A</text><rect x="264" width="256" height="26" fill="#C9A227"/><text x="392" y="18" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1A1B10">PICTURE B</text><rect x="16" y="52" width="46" height="140" rx="3" fill="#8E734A"/><rect x="86" y="176" width="150" height="10" rx="2" fill="#7A6349"/><rect x="94" y="186" width="9" height="42" fill="#5E4C38"/><rect x="220" y="186" width="9" height="42" fill="#5E4C38"/><rect x="196" y="152" width="30" height="8" fill="#C0673F"/><rect x="196" y="144" width="30" height="8" fill="#2E7D8F"/><rect x="196" y="136" width="30" height="8" fill="#1E2761"/><rect x="98" y="140" width="10" height="36" fill="#8E96A6"/><path d="M88 140 L118 140 L112 122 L94 122 Z" fill="#C9A227"/><rect x="130" y="164" width="42" height="12" rx="2" fill="#fff" stroke="#C3CAD9"/>'+fg(150,104,"#2E7D8F",2,{sit:1})+'<rect x="288" y="46" width="86" height="52" rx="3" fill="#2B2F3A"/><rect x="294" y="52" width="74" height="40" fill="#7FC0D6"/><rect x="322" y="98" width="18" height="8" fill="#4A5163"/><rect x="304" y="176" width="164" height="10" rx="2" fill="#B08A55"/><rect x="312" y="186" width="9" height="42" fill="#8E734A"/><rect x="452" y="186" width="9" height="42" fill="#8E734A"/><rect x="392" y="164" width="18" height="12" rx="2" fill="#2B2F3A"/><rect x="330" y="164" width="40" height="12" rx="2" fill="#fff" stroke="#C3CAD9"/>'+fg(348,104,"#C0673F",4,{sit:1})+fg(470,110,"#6B8E6B",1)+'</svg>';}},
+seq:{c:"Four pictures showing one morning, in order.",f:function(){return '<svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four numbered pictures in order. One, a student sleeps as an alarm clock reads seven forty. Two, the student arrives at the bus stop as the bus drives away. Three, the student runs past a clock reading eight oh five. Four, the student stands in a classroom doorway while the teacher writes at the board and the clock reads eight fifteen."><rect width="700" height="210" fill="#fff"/><rect width="172" height="210" fill="#E8E4F0"/><rect x="176" width="172" height="210" fill="#DDE7F2"/><rect x="352" width="172" height="210" fill="#E4EAF2"/><rect x="528" width="172" height="210" fill="#EFF2F9"/><g font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff"><rect width="28" height="22" fill="#1E2761"/><text x="14" y="16" text-anchor="middle">1</text><rect x="176" width="28" height="22" fill="#1E2761"/><text x="190" y="16" text-anchor="middle">2</text><rect x="352" width="28" height="22" fill="#1E2761"/><text x="366" y="16" text-anchor="middle">3</text><rect x="528" width="28" height="22" fill="#1E2761"/><text x="542" y="16" text-anchor="middle">4</text></g><rect y="168" width="700" height="42" fill="#B8BFCC"/><rect x="24" y="120" width="120" height="46" rx="6" fill="#6B7A9E"/><circle cx="54" cy="112" r="16" fill="#E0AC69"/><rect x="30" y="104" width="90" height="20" rx="8" fill="#F4F6FB"/><circle cx="128" cy="80" r="19" fill="#fff" stroke="#5B6486" stroke-width="2"/><line x1="128" y1="80" x2="128" y2="68" stroke="#1E2761" stroke-width="2.2" stroke-linecap="round"/><line x1="128" y1="80" x2="120" y2="86" stroke="#1E2761" stroke-width="2.2" stroke-linecap="round"/><text x="128" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#1E2761">7:40</text><rect x="262" y="92" width="80" height="52" rx="5" fill="#E8B830"/><rect x="270" y="100" width="20" height="16" rx="2" fill="#BFD8E8"/><rect x="296" y="100" width="20" height="16" rx="2" fill="#BFD8E8"/><circle cx="282" cy="150" r="10" fill="#2B2F3A"/><circle cx="326" cy="150" r="10" fill="#2B2F3A"/><g stroke="#8E96A6" stroke-width="3" stroke-linecap="round"><line x1="248" y1="108" x2="232" y2="108"/><line x1="246" y1="122" x2="226" y2="122"/></g><rect x="200" y="76" width="5" height="70" fill="#5B6486"/><rect x="186" y="66" width="34" height="18" rx="2" fill="#1E2761"/><text x="203" y="79" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#C9A227">STOP</text>'+fg(220,100,"#C0673F",0,{pack:"#1E2761",armUp:1})+'<circle cx="380" cy="52" r="19" fill="#fff" stroke="#5B6486" stroke-width="2"/><line x1="380" y1="52" x2="380" y2="40" stroke="#1E2761" stroke-width="2.2" stroke-linecap="round"/><line x1="380" y1="52" x2="388" y2="56" stroke="#1E2761" stroke-width="2.2" stroke-linecap="round"/><text x="380" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#1E2761">8:05</text><g transform="rotate(-8 458 112)">'+fg(458,96,"#C0673F",0,{pack:"#1E2761",armUp:1})+'</g><g stroke="#8E96A6" stroke-width="2.5" stroke-linecap="round"><line x1="414" y1="132" x2="396" y2="132"/><line x1="410" y1="144" x2="388" y2="144"/></g><rect x="546" y="44" width="94" height="58" fill="#3B4252"/><g stroke="#F4F7FB" stroke-width="2.4" stroke-linecap="round"><line x1="556" y1="62" x2="612" y2="62"/><line x1="556" y1="76" x2="626" y2="76"/><line x1="556" y1="90" x2="598" y2="90"/></g><circle cx="666" cy="48" r="18" fill="#fff" stroke="#5B6486" stroke-width="2"/><line x1="666" y1="48" x2="666" y2="37" stroke="#1E2761" stroke-width="2.2" stroke-linecap="round"/><line x1="666" y1="48" x2="674" y2="53" stroke="#1E2761" stroke-width="2.2" stroke-linecap="round"/><text x="666" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#1E2761">8:15</text>'+fg(600,108,"#1E2761",3,{armUp:1})+'<rect x="534" y="64" width="9" height="104" fill="#8E734A"/>'+fg(554,108,"#C0673F",0,{pack:"#1E2761"})+'</svg>';}},
+cell:{c:"Diagram of a plant cell with labeled parts.",f:function(){return '<svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A labeled plant cell diagram. A thick outer cell wall surrounds a thinner cell membrane. Inside are a round nucleus, several oval chloroplasts, and one large central vacuole suspended in cytoplasm."><rect width="520" height="300" fill="#FBFCFE"/>'+tt(16,24,"Plant cell")+'<rect x="140" y="42" width="248" height="228" rx="16" fill="#6B8E6B"/><rect x="150" y="52" width="228" height="208" rx="12" fill="#A9C5A2"/><rect x="158" y="60" width="212" height="192" rx="10" fill="#DCEBD6"/><rect x="196" y="92" width="140" height="130" rx="14" fill="#BFD8E8" stroke="#7FA8C4" stroke-width="2"/><circle cx="196" cy="86" r="25" fill="#4A5490"/><circle cx="196" cy="86" r="10" fill="#2A3260"/><ellipse cx="192" cy="238" rx="20" ry="11" fill="#3F7A3F"/><ellipse cx="244" cy="246" rx="20" ry="11" fill="#3F7A3F"/><ellipse cx="330" cy="232" rx="20" ry="11" fill="#3F7A3F" transform="rotate(-20 330 232)"/><ellipse cx="326" cy="80" rx="20" ry="11" fill="#3F7A3F" transform="rotate(25 326 80)"/><g stroke="#5B6486" stroke-width="1.4"><line x1="140" y1="50" x2="70" y2="40"/><line x1="152" y1="66" x2="72" y2="78"/><line x1="196" y1="86" x2="76" y2="122"/><line x1="192" y1="238" x2="80" y2="244"/><line x1="266" y1="158" x2="404" y2="116"/><line x1="176" y1="178" x2="80" y2="186"/></g>'+lb(66,38,"Cell wall","end")+lb(66,82,"Cell membrane","end")+lb(72,126,"Nucleus","end")+lb(76,248,"Chloroplast","end")+lb(76,190,"Cytoplasm","end")+lb(410,120,"Central vacuole")+'</svg>';}},
+map:{c:"Map of the school campus. North is at the top.",f:function(){return '<svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A campus map. From the front entrance at the bottom a walkway leads north past the Main Office. Building A is on the west side and Building B is north of it. The Cafeteria sits in the center, the Library is north of the Cafeteria, and the Gym runs down the east side. Parking is at the southwest."><rect width="520" height="340" fill="#E8EFE6"/><rect x="40" y="130" width="440" height="26" fill="#D6D2C6"/><rect x="240" y="60" width="26" height="230" fill="#D6D2C6"/><g stroke="#fff" stroke-width="2" stroke-dasharray="8 8"><line x1="40" y1="143" x2="480" y2="143"/><line x1="253" y1="60" x2="253" y2="290"/></g><rect x="46" y="62" width="150" height="60" rx="3" fill="#1E2761"/><text x="121" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#C9A227">BUILDING B</text><rect x="46" y="166" width="150" height="60" rx="3" fill="#1E2761"/><text x="121" y="202" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#C9A227">BUILDING A</text><rect x="286" y="166" width="122" height="60" rx="3" fill="#2E7D8F"/><text x="347" y="202" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff">CAFETERIA</text><rect x="286" y="62" width="122" height="60" rx="3" fill="#6B8E6B"/><text x="347" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff">LIBRARY</text><rect x="418" y="62" width="62" height="160" rx="3" fill="#C0673F"/><text x="449" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff" transform="rotate(-90 449 146)">GYM</text><rect x="196" y="278" width="118" height="46" rx="3" fill="#C9A227"/><text x="255" y="306" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1A1B10">MAIN OFFICE</text><rect x="34" y="248" width="140" height="76" rx="3" fill="#B9BFC9"/><text x="104" y="272" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#3B4252">PARKING</text><polygon points="253,326 245,338 261,338" fill="#1E2761"/><text x="278" y="334" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#3B4252">Front entrance</text><circle cx="486" cy="300" r="24" fill="#fff" stroke="#5B6486" stroke-width="2"/><polygon points="486,282 481,300 491,300" fill="#C0673F"/><polygon points="486,318 481,300 491,300" fill="#5B6486"/><text x="486" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#1E2761">N</text></svg>';}},
+job:{c:"A hiring notice posted at a local grocery store.",f:function(){return '<svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A hiring notice for Riverside Grocery. Position, stock associate, part time. Hours, fifteen to twenty per week, evenings and weekends required. Pay, twelve dollars fifty per hour. Requirements, must be at least sixteen years old, able to lift thirty pounds, reliable transportation. To apply, bring a completed application to the customer service desk between two and four p.m., Monday through Thursday."><rect width="520" height="300" fill="#F6F4EE"/><rect x="26" y="14" width="468" height="272" fill="#fff" stroke="#C3CAD9" stroke-width="2"/><rect x="26" y="14" width="468" height="52" fill="#1E2761"/><text x="260" y="40" text-anchor="middle" font-family="Fraunces,serif" font-size="22" font-weight="700" fill="#C9A227">NOW HIRING</text><text x="260" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#B9C0DC">Riverside Grocery &middot; 214 Front Street</text><g font-family="Inter,sans-serif" font-size="12.5" fill="#0E1330"><text x="50" y="96" font-weight="700" fill="#1E2761">POSITION</text><text x="176" y="96">Stock Associate (part time)</text><text x="50" y="126" font-weight="700" fill="#1E2761">HOURS</text><text x="176" y="126">15\u201320 per week. Evenings and</text><text x="176" y="144">weekends required.</text><text x="50" y="174" font-weight="700" fill="#1E2761">PAY</text><text x="176" y="174">$12.50 per hour</text><text x="50" y="204" font-weight="700" fill="#1E2761">REQUIREMENTS</text><text x="176" y="204">Must be at least 16 years old</text><text x="176" y="222">Able to lift 30 pounds</text><text x="176" y="240">Reliable transportation</text><text x="50" y="270" font-weight="700" fill="#1E2761">TO APPLY</text><text x="176" y="270">Customer service desk, 2\u20134 p.m., Mon\u2013Thu</text></g><line x1="50" y1="106" x2="470" y2="106" stroke="#E4E8F0"/><line x1="50" y1="154" x2="470" y2="154" stroke="#E4E8F0"/><line x1="50" y1="184" x2="470" y2="184" stroke="#E4E8F0"/><line x1="50" y1="250" x2="470" y2="250" stroke="#E4E8F0"/></svg>';}}
+};
+var CH={
+ line1:{t:"line",ti:"Attendance rate by month \u00b7 sample school",cp:"Percent of students present",d:[["Aug",96],["Sep",95],["Oct",93],["Nov",89],["Dec",84],["Jan",91],["Feb",92],["Mar",90],["Apr",88],["May",83]],mn:80,mx:98},
+ bar2:{t:"bar",ti:"Estimated annual cost per option \u00b7 sample rural district",cp:"Thousands of dollars",pr:1,d:[["Later start",180,340],["2nd counselor",62,71],["Late bus",34,41],["Tutoring",22,26]],mx:360},
+ donut:{t:"donut",ti:"Home languages \u00b7 sample district EL population",cp:"Percent of identified English learners",d:[["Spanish",62,"#1E2761"],["Vietnamese",14,"#2E7D8F"],["Arabic",9,"#C9A227"],["All others",15,"#8E96A6"]]}
+};
+function chart(k){var g=CH[k];return g.t==="donut"?dn(g):g.t==="line"?ln(g):br(g);}
+function br(g){var W=560,H=205,L=90,T=32,pW=W-L-24,pH=H-T-42,s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+g.ti+'"><rect width="'+W+'" height="'+H+'" fill="#fff"/>'+tt(14,20,g.ti);
+ [0,.5,1].forEach(function(f){var y=T+pH-f*pH;s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-24)+'" y2="'+y+'" stroke="#D6DBE8"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="#5B6486">'+Math.round(f*g.mx)+'</text>';});
+ var sl=pW/g.d.length;
+ g.d.forEach(function(r,i){var x0=L+i*sl;
+  [[r[1],"#1E2761",0],[r[2],"#C9A227",1]].forEach(function(p){var bw=sl*.28,h=p[0]/g.mx*pH,x=x0+sl*.16+p[2]*(bw+6);
+   s+='<rect x="'+x+'" y="'+(T+pH-h)+'" width="'+bw+'" height="'+h+'" fill="'+p[1]+'"/><text x="'+(x+bw/2)+'" y="'+(T+pH-h-4)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#0E1330">'+p[0]+'</text>';});
+  s+='<text x="'+(x0+sl/2)+'" y="'+(T+pH+15)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#0E1330">'+r[0]+'</text>';});
+ return s+'<line x1="'+L+'" y1="'+(T+pH)+'" x2="'+(W-24)+'" y2="'+(T+pH)+'" stroke="#0E1330" stroke-width="1.2"/><rect x="'+L+'" y="'+(H-15)+'" width="9" height="9" fill="#1E2761"/><text x="'+(L+13)+'" y="'+(H-7)+'" font-family="Inter,sans-serif" font-size="10" fill="#5B6486">2024</text><rect x="'+(L+56)+'" y="'+(H-15)+'" width="9" height="9" fill="#C9A227"/><text x="'+(L+69)+'" y="'+(H-7)+'" font-family="Inter,sans-serif" font-size="10" fill="#5B6486">2026</text></svg>';}
+function ln(g){var W=560,H=225,L=54,T=34,pW=W-L-26,pH=H-T-46,rg=g.mx-g.mn;
+ var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+g.ti+'"><rect width="'+W+'" height="'+H+'" fill="#fff"/>'+tt(14,20,g.ti);
+ [0,.25,.5,.75,1].forEach(function(f){var y=T+pH-f*pH;s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-26)+'" y2="'+y+'" stroke="#E4E8F0"/><text x="'+(L-7)+'" y="'+(y+4)+'" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="#5B6486">'+Math.round(g.mn+f*rg)+'</text>';});
+ var st=pW/(g.d.length-1),pts=g.d.map(function(d,i){return [L+i*st,T+pH-(d[1]-g.mn)/rg*pH];});
+ s+='<polyline fill="none" stroke="#1E2761" stroke-width="2.6" stroke-linejoin="round" points="'+pts.map(function(p){return p[0]+','+p[1];}).join(" ")+'"/>';
+ pts.forEach(function(p,i){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#C9A227" stroke="#1E2761" stroke-width="1.6"/><text x="'+p[0]+'" y="'+(T+pH+16)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#0E1330">'+g.d[i][0]+'</text><text x="'+p[0]+'" y="'+(p[1]-9)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="#5B6486">'+g.d[i][1]+'</text>';});
+ return s+'<line x1="'+L+'" y1="'+(T+pH)+'" x2="'+(W-26)+'" y2="'+(T+pH)+'" stroke="#0E1330" stroke-width="1.2"/><text x="'+L+'" y="'+(H-8)+'" font-family="Inter,sans-serif" font-size="10" fill="#5B6486">'+g.cp+'</text></svg>';}
+function dn(g){var W=560,H=225,cx=145,cy=124,r=72,ir=41,ac=0;
+ var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+g.ti+'. '+g.d.map(function(d){return d[0]+' '+d[1]+' percent';}).join(", ")+'"><rect width="'+W+'" height="'+H+'" fill="#fff"/>'+tt(14,22,g.ti);
+ g.d.forEach(function(d){var a0=ac/100*6.2832-1.5708,a1=(ac+d[1])/100*6.2832-1.5708;ac+=d[1];var bg=d[1]>50?1:0;
+  s+='<path d="M'+(cx+r*Math.cos(a0))+' '+(cy+r*Math.sin(a0))+' A'+r+' '+r+' 0 '+bg+' 1 '+(cx+r*Math.cos(a1))+' '+(cy+r*Math.sin(a1))+' L'+(cx+ir*Math.cos(a1))+' '+(cy+ir*Math.sin(a1))+' A'+ir+' '+ir+' 0 '+bg+' 0 '+(cx+ir*Math.cos(a0))+' '+(cy+ir*Math.sin(a0))+' Z" fill="'+d[2]+'" stroke="#fff" stroke-width="2"/>';});
+ g.d.forEach(function(d,i){var y=64+i*30;s+='<rect x="272" y="'+(y-11)+'" width="14" height="14" fill="'+d[2]+'"/><text x="296" y="'+y+'" font-family="Inter,sans-serif" font-size="13" fill="#0E1330">'+d[0]+'</text><text x="524" y="'+y+'" text-anchor="end" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1E2761">'+d[1]+'%</text>';});
+ return s+'<text x="14" y="'+(H-8)+'" font-family="Inter,sans-serif" font-size="10" fill="#5B6486">'+g.cp+'</text></svg>';}
+
+/* ================= BLUEPRINT ================= */
+var BP={L:{tasks:12,pts:26,label:"Listening"},R:{tasks:9,pts:35,label:"Reading"},W:{tasks:6,pts:28,label:"Writing"},S:{tasks:4,pts:27,label:"Speaking"}};
+var DOM=["L","R","W","S"];
+
+/* ================= FORM: 31 tasks / 116 points ================= */
+var FORM=[
+/* ---- LISTENING: 12 tasks, 26 points ---- */
+{d:"L",t:"Short Conversation",sc:[["Ana","Did you finish your part of the group project?"],["Luis","Almost. I have the research done, but I still need to put it into the slides."],["Ana","Kevin already made a slide template. Just ask him to share it \u2014 it'll save you an hour."],["Luis","That would help. It's due Thursday and I work Wednesday night."]],
+ it:[{q:"What is Luis's main problem?",o:["He has not started his research","He does not have time to build slides","He does not know when the project is due","He cannot reach Kevin"],a:1,w:"He has the research done but still needs slides, and he works the night before the deadline."},
+     {q:"What does Ana suggest?",o:["Asking for an extension","Working on Wednesday","Using a template Kevin already made","Splitting the work differently"],a:2,w:"Ana points him to Kevin's existing template as a shortcut."}]},
+
+{d:"L",t:"Short Conversation",vis:"counselor",sc:[["Student","Ms. Boyd, I'm short one elective credit for graduation. Is there any way to fix that?"],["Counselor","There is. You could take an online course over the summer, or add a period in the fall. The summer course costs nothing, but it starts in three weeks."],["Student","Three weeks is soon. Can I decide by Friday?"],["Counselor","Friday's fine. After that the summer section fills."]],
+ it:[{q:"What are the student's two options?",o:["Summer online course or an extra fall period","Summer school or repeating a course","An extra fall period or a night class","Online course or a waiver"],a:0,w:"The counselor names exactly two: a free summer online course, or adding a period in the fall."},
+     {q:"Why does the counselor set a Friday deadline?",o:["The office closes Friday","The summer section fills after that","Grades are due Friday","The student's schedule is locked Friday"],a:1,w:"She says after Friday the summer section fills \u2014 the deadline protects the seat."}]},
+
+{d:"L",t:"Short Conversation",vis:"job",sc:[["Applicant","I'd like to apply for the stock associate position."],["Manager","Great. Fill this out and bring it back between two and four, Monday through Thursday. Ask for Ms. Reyes."],["Applicant","Could I bring it Friday instead? I have class until three-thirty."],["Manager","Not Friday. But Ms. Reyes stays until four-thirty on Thursdays if you call ahead."]],
+ it:[{q:"What accommodation does the manager offer?",o:["Accepting the form on Friday","A later Thursday drop-off if the applicant calls first","Emailing the application","Interviewing on the spot"],a:1,w:"He rules out Friday but offers a later Thursday window conditional on calling ahead."}]},
+
+{d:"L",t:"Listen and Match: Word",sc:[["Narrator","Listen to the sentence. Then choose the word that means the same as the underlined word."],["Speaker","The committee decided to postpone the vote until more members could attend."],["Speaker","Her explanation was concise, so the meeting ended early."]],
+ it:[{q:"In the first sentence, <em>postpone</em> means \u2014",o:["cancel","delay","repeat","announce"],a:1,w:"Postpone means to move something to a later time, which fits waiting for more members."},
+     {q:"In the second sentence, <em>concise</em> means \u2014",o:["brief and clear","loud","complicated","incorrect"],a:0,w:"The result \u2014 the meeting ended early \u2014 tells you the explanation was short."}]},
+
+{d:"L",t:"Listen and Match: Sentence",sc:[["Narrator","Listen to each statement. Then choose the sentence that means the same thing."],["Speaker","Hardly anyone turned in the survey."],["Speaker","The lab report is due no later than Friday."]],
+ it:[{q:"Which sentence means the same as the first statement?",o:["Everyone turned in the survey","Very few people turned in the survey","No one was given a survey","The survey was turned in late"],a:1,w:"<em>Hardly anyone</em> means almost nobody \u2014 a very small number, not zero."},
+     {q:"Which sentence means the same as the second statement?",o:["The report may be turned in after Friday","The report must be turned in by Friday","The report was due last Friday","The report has no deadline"],a:1,w:"<em>No later than</em> sets a final deadline: Friday or before."}]},
+
+{d:"L",t:"Listen for Information",sc:[["Principal","A reminder about next week. Because of state testing, Tuesday and Wednesday run on a modified bell schedule with shortened afternoon classes. Buses leave at the regular time. Students who arrive late on those mornings cannot be admitted to a testing room once testing has begun."]],
+ it:[{q:"What is the consequence of arriving late on Tuesday?",o:["Missing the bus home","Shorter afternoon classes","Being barred from the testing room","Losing a parking pass"],a:2,w:"Only one statement is a consequence of lateness; the others are true but unrelated."},
+     {q:"What is NOT changing next week?",o:["The afternoon class length","The bell schedule","The bus departure time","The testing rooms"],a:2,w:"He says buses leave at the regular time \u2014 the one thing explicitly unchanged."}]},
+
+{d:"L",t:"Listen for Information",vis:"phone",sc:[["Nurse","This message is for the parent of Ana Cruz. This is the school nurse. Ana came to my office at eleven with a headache. She's feeling better and has gone back to class. You do not need to pick her up. Call me back at five five five, two one four zero with any questions."]],
+ it:[{q:"Why did the nurse call?",o:["To ask the parent to come get Ana","To report that Ana is all right","To say Ana is absent","To reschedule an appointment"],a:1,w:"She explicitly says no pickup is needed. The call informs rather than requests."},
+     {q:"What should the parent do if they have a question?",o:["Come to the school","Call the number given","Email the nurse","Wait for a second call"],a:1,w:"The only action she asks for is a return call to the number she reads out."}]},
+
+{d:"L",t:"Academic Lecture and Discussion",vis:"mito",sc:[["Instructor","Today we're looking at how a cell gets its energy. Inside almost every cell are structures called mitochondria. Think of them as tiny power plants. They take sugar from the food you eat, combine it with oxygen, and produce a molecule called A T P. The cell uses A T P like currency \u2014 it spends A T P to move, to grow, and to repair itself. Muscle cells, which demand a great deal of energy, contain far more mitochondria than most other cell types."],["Student","So would a person who trains a lot have more mitochondria?"],["Instructor","That's exactly the right question. Endurance training does increase mitochondrial density in muscle. That's part of why trained athletes tire more slowly."]],
+ it:[{q:"Why does the instructor compare ATP to currency?",o:["It is hard to produce","The cell spends it to get work done","It is stored for emergencies","It is made from oxygen"],a:1,w:"The comparison is unpacked immediately after: the cell spends ATP to move, grow, and repair."},
+     {q:"Why do muscle cells contain more mitochondria?",o:["They are larger","They require more energy","They repair more often","They hold more oxygen"],a:1,w:"The relative clause <em>which demand a great deal of energy</em> carries the reason."},
+     {q:"What does the instructor add in response to the student?",o:["Training has no effect on cells","Training increases mitochondrial density","Athletes have fewer mitochondria","Mitochondria only form before birth"],a:1,w:"He confirms that endurance training raises mitochondrial density, and links it to slower fatigue."}]},
+
+{d:"L",t:"Academic Lecture and Discussion",vis:"cell",sc:[["Instructor","Look at the diagram. The outer layer is the cell wall. It's rigid, and it gives the cell its shape \u2014 which is why plants stand upright without a skeleton. Just inside is the cell membrane, which is flexible and controls what enters and leaves. The green ovals are chloroplasts, where photosynthesis happens. The large space in the middle is the central vacuole, which stores water. When a plant wilts, that vacuole has lost water and the cell has gone slack."],["Student","Is that why a wilted plant perks up after you water it?"],["Instructor","Right. Refill the vacuoles and the pressure comes back."]],
+ it:[{q:"Why can plants stand upright without a skeleton?",o:["Chloroplasts support them","The cell wall is rigid","The vacuole is flexible","The membrane is thick"],a:1,w:"The rigid cell wall is tied directly to shape and upright growth."},
+     {q:"What happens inside a wilting plant's cells?",o:["The cell walls break down","The vacuoles lose water","The chloroplasts stop working","The membranes harden"],a:1,w:"Wilting is defined in the talk as the vacuole losing water and the cell going slack."},
+     {q:"What does the student's question show they understood?",o:["That watering reverses the pressure loss","That chloroplasts need water","That cell walls regrow","That plants need sunlight"],a:0,w:"The student connects rewatering to recovery, and the instructor confirms the pressure returns."}]},
+
+{d:"L",t:"Academic Debate",vis:"debate",sc:[["Moderator","Our question today: should the school day start later? Dara, open."],["Dara","It should. Adolescent sleep cycles shift during puberty \u2014 most of us physically cannot fall asleep before eleven. Districts that moved to eight-thirty saw better attendance and fewer student car accidents."],["Ravi","I don't dispute the biology. My objection is logistics. One bus fleet serves three school levels on staggered runs. Push the high school back an hour and you either buy buses you can't afford or you put second-graders on a bus before sunrise."],["Dara","That's a scheduling problem, though, not a reason the change is wrong. You could swap the elementary and high school runs instead of adding buses."]],
+ it:[{q:"What is Ravi's objection?",o:["The sleep research is unreliable","The change is logistically expensive","Students would still stay up late","Parents would object"],a:1,w:"He grants the biology outright and objects only on cost and bus scheduling."},
+     {q:"How does Dara answer him?",o:["By questioning his evidence","By proposing a schedule swap instead of new buses","By saying cost does not matter","By changing the subject"],a:1,w:"She reframes it as a solvable scheduling problem and offers swapping the runs."},
+     {q:"What do the two speakers agree on?",o:["That buses should be added","That adolescent sleep cycles shift","That elementary students should start earlier","That the change is unaffordable"],a:1,w:"Ravi opens by saying he does not dispute the biology \u2014 that is the shared ground."}]},
+
+{d:"L",t:"Interactive Student Presentation",vis:"kudzu",sc:[["Presenter","For my project I researched kudzu. It came to the South in the eighteen hundreds as a decorative vine, and in the nineteen thirties the government paid farmers to plant it to stop soil erosion. It worked \u2014 at first. But kudzu grows up to a foot a day in warm, wet weather, and it had none of the insects that limit it in Japan. By nineteen seventy the same government had reclassified it as a weed."],["Classmate","So was planting it a mistake, or did conditions change?"],["Presenter","Conditions didn't change \u2014 they were never checked. That's the lesson: the plan was fine for Japan and wrong for Mississippi."]],
+ it:[{q:"According to the presenter, what was the real error?",o:["Planting the vine at all","Failing to account for local conditions","Waiting until 1970 to act","Paying farmers to plant it"],a:1,w:"His closing line says the conditions were never checked \u2014 right plan, wrong place."},
+     {q:"What does the classmate's question ask him to distinguish?",o:["Cost from benefit","A bad decision from changed circumstances","Japan from Mississippi","Farmers from the government"],a:1,w:"The question offers two explanations \u2014 mistake or changed conditions \u2014 and he picks the first."}]},
+
+{d:"L",t:"Interactive Student Presentation",vis:"map",sc:[["Presenter","My proposal is to move the tutoring center. Right now it's in Building B, at the far northwest corner. A student leaving the cafeteria has to cross the whole campus to reach it. I'd move it into the library instead \u2014 it's directly north of the cafeteria and already open after school."],["Classmate","Wouldn't the library be too noisy for tutoring?"],["Presenter","Fair concern. I'd use the two study rooms at the back, not the main floor."]],
+ it:[{q:"What is the main argument for moving the tutoring center?",o:["The library is quieter","The library is closer to where students already are","Building B is closing","The library has more computers"],a:1,w:"His case is distance: the library sits directly north of the cafeteria, unlike far-corner Building B."},
+     {q:"How does the presenter handle the noise objection?",o:["He denies the library is noisy","He proposes using back study rooms","He suggests shorter sessions","He drops the proposal"],a:1,w:"He concedes the concern and narrows the plan to the two back study rooms."}]},
+
+/* ---- READING: 9 tasks, 35 points ---- */
+{d:"R",t:"Discrete Items",tx:"<p>Each question below stands alone. Read the sentence, then answer.</p>",
+ it:[{q:"<em>The results of the experiment was surprising.</em> Which correction is needed?",o:["Change <em>was</em> to <em>were</em>","Change <em>results</em> to <em>result</em>","Change <em>the</em> to <em>a</em>","No correction needed"],a:0,w:"The subject is <em>results</em> (plural). The phrase <em>of the experiment</em> sits between subject and verb as a distractor."},
+     {q:"<em>Although the plants grew tall, ______ leaves were pale.</em> Which word fits?",o:["there","their","they're","theirs"],a:1,w:"A possessive is needed before the noun <em>leaves</em>: their."},
+     {q:"<em>Because the sample was heated, therefore the crystals formed faster.</em> What is wrong?",o:["Two connectors do the same job","The tense is wrong","The subject is missing","Nothing is wrong"],a:0,w:"<em>Because</em> already signals cause; adding <em>therefore</em> doubles it. Keep one."},
+     {q:"Which sentence is most precise for an academic report?",o:["The numbers went up a lot for some things","There was a sharp increase in three of the four categories","Things changed quite a bit overall","It got a lot bigger in some places"],a:1,w:"Only one names both the size of the change and exactly which categories."},
+     {q:"<em>Neither the students nor the teacher ______ ready.</em> Which verb fits?",o:["are","were","was","be"],a:2,w:"With <em>neither/nor</em> the verb agrees with the nearer subject \u2014 here the singular <em>teacher</em>."},
+     {q:"<em>The council voted to ______ the meeting until March.</em> Which word fits the formal register?",o:["put off","adjourn","scrap","blow off"],a:1,w:"<em>Adjourn</em> is the formal term used in the context of councils and meetings."}]},
+
+{d:"R",t:"Short Informational Set",vis:"job",tx:"<p>Read the hiring notice.</p>",
+ it:[{q:"How old must an applicant be?",o:["At least 14","At least 15","At least 16","At least 18"],a:2,w:"Listed under REQUIREMENTS: at least 16 years old."},
+     {q:"A student has class until 3:30 every weekday and no car. Which requirement is the hardest obstacle?",o:["The minimum age","Reliable transportation","The lifting requirement","The 2\u20134 p.m. application window"],a:3,w:"She meets the age bar, and transportation is difficult but not stated to be impossible. The application window closes before class ends every single weekday."},
+     {q:"What does the notice suggest about the schedule?",o:["Only daytime hours are available","Evening and weekend availability is required","Hours are fully flexible","The job is full time"],a:1,w:"Under HOURS the notice states evenings and weekends are required."}]},
+
+{d:"R",t:"Short Informational Set",vis:"map",tx:"<p>Use the campus map. North is at the top.</p>",
+ it:[{q:"Which building lies directly east of the cafeteria?",o:["Building A","Building B","The library","The gym"],a:3,w:"East is right on the map. The gym runs down the eastern edge; the library is north."},
+     {q:"A visitor enters at the front entrance and walks north. What do they reach first?",o:["The library","The main office","The cafeteria","The gym"],a:1,w:"The main office sits just inside the front entrance, before the walkway reaches the cafeteria."},
+     {q:"Which two buildings are on the same side of the central walkway?",o:["Library and gym","Buildings A and B","Cafeteria and library","Office and gym"],a:1,w:"Buildings A and B are both west of the walkway; the others are east or south of it."}]},
+
+{d:"R",t:"Short Literary Set",vis:"busstop",tx:"<p>Ana checked the clock again. 7:55. The exam started at eight and the bus still had not come. Around her, four other students scrolled through their phones as if the morning were ordinary.</p><p>She pulled her bag onto her shoulder and started walking, then running. The school was eleven blocks. She did the arithmetic without wanting to.</p>",
+ it:[{q:"Why does Ana start to run?",o:["She enjoys running","She calculates she will otherwise be late","The bus has broken down","She forgot something at home"],a:1,w:"The text never says she is worried. You combine the clock, the exam time, and eleven blocks."},
+     {q:"What is the effect of describing the other students scrolling?",o:["It shows they are also late","It contrasts their calm with Ana's urgency","It explains why the bus is late","It shows they are friends"],a:1,w:"The phrase <em>as if the morning were ordinary</em> sets their ease against her alarm."},
+     {q:"What does <em>She did the arithmetic without wanting to</em> suggest?",o:["She is good at math","She already knows the answer will be bad","She is counting the students","She is calculating bus fare"],a:1,w:"<em>Without wanting to</em> means the conclusion arrives unbidden \u2014 and unwelcome."}]},
+
+{d:"R",t:"Short Literary Set",vis:"garden",tx:"<p>My grandmother kept a garden the way other people keep a promise. Every March she turned the same twelve feet of Mississippi clay, and every August it gave back more tomatoes than three houses could eat.</p><p>I asked her once why she never expanded it. She looked at me for a while. <em>Because I can carry twelve feet,</em> she said, and went back to the row.</p>",
+ it:[{q:"What does the comparison in the first sentence suggest about the grandmother?",o:["She gardened only occasionally","She treated gardening as an obligation she kept faithfully","She disliked gardening","She was a professional farmer"],a:1,w:"Keeping a promise implies steady, deliberate faithfulness \u2014 not casual interest."},
+     {q:"What does the grandmother mean by <em>Because I can carry twelve feet</em>?",o:["The plot is heavy to move","She can manage that much well and no more","Twelve feet is the legal limit","She wants to expand later"],a:1,w:"<em>Carry</em> is figurative: it names the amount she can sustain properly."},
+     {q:"What is the narrator's attitude toward the grandmother?",o:["Frustrated","Admiring","Indifferent","Amused"],a:1,w:"The careful comparison and the weight given to her answer signal respect."}]},
+
+{d:"R",t:"Extended Informational Set",vis:"kudzu",tx:"<p>Kudzu arrived in the American South in the late nineteenth century as an ornamental vine. In the 1930s the federal government paid farmers to plant it to control soil erosion, and the strategy worked \u2014 at first.</p><p>But kudzu can grow as much as a foot a day in warm, wet conditions, and the South offered exactly those conditions. Without the insects and diseases that keep it in check in its native Japan, the vine spread unchecked over fields, fences, and abandoned buildings.</p><p>By 1970 the same government that had once promoted kudzu had reclassified it as a weed. Estimates of the acreage it covers today vary widely, and some researchers argue the plant's reputation now outruns its actual spread. What is not disputed is the shape of the story: a solution introduced without accounting for the conditions of the place where it was planted.</p>",
+ it:[{q:"The passage is mostly about \u2014",o:["how fast kudzu grows","how a plant introduced to solve a problem became one","farm policy in the 1930s","insects in Japan"],a:1,w:"The arc from promoted fix to reclassified weed spans the whole passage; the rest are details."},
+     {q:"<em>Keep it in check</em> means \u2014",o:["inspect it","count it","limit its spread","pay to remove it"],a:2,w:"<em>Without</em> plus the result <em>spread unchecked</em> tells you the phrase means controlled."},
+     {q:"Why does the writer mention Japan?",o:["To say where kudzu is valued","To explain why kudzu behaved differently in the South","To compare farming methods","To criticize the import"],a:1,w:"Japan is the control case: naming what exists there identifies what was missing here."},
+     {q:"How is the passage organized?",o:["Compare and contrast","Chronological, tracing cause and effect","Problem and solution","Description only"],a:1,w:"Date markers carry the structure and each stage causes the next."},
+     {q:"What does the writer concede in the last paragraph?",o:["Kudzu is harmless","The plant's reputation may exceed its actual spread","The government was right","Erosion was not a real problem"],a:1,w:"He grants that some researchers think the reputation outruns the acreage, then holds the main point anyway."}]},
+
+{d:"R",t:"Extended Literary Set",vis:"notebook",tx:"<p>The first winter in the new town, Mateo learned that silence had grammar. There was the silence of the hallway when he answered a teacher correctly, which was approving. There was the silence at the lunch table when he sat down, which was not.</p><p>He had been fluent in three months of English and eleven years of Spanish, and he could not find a single word in either that fit the second kind.</p><p>In February a girl named Deja slid a notebook across the table without looking up. On the open page she had written, in careful block letters, a list of every teacher who mispronounced her name, and how long each one had taken to learn it. At the bottom: <em>Mr. Alvarez \u2014 first day.</em></p><p>Mateo read it twice. Then he took the pen and added his own name to the list, and the number 6, and slid it back. Deja laughed \u2014 one short, surprised sound \u2014 and the silence at the table changed kind.</p>",
+ it:[{q:"What does <em>silence had grammar</em> mean?",o:["The town was unusually quiet","Different silences carried different meanings","He could not understand English","Teachers rarely spoke"],a:1,w:"The next two sentences give the evidence: one silence approves, one does not."},
+     {q:"Why can Mateo find no word for the second kind of silence?",o:["His English is weak","The feeling has no name in either language he speaks","He is not paying attention","No one has told him"],a:1,w:"The passage stresses he is fluent in both \u2014 the gap is in the languages, not in him."},
+     {q:"What is the significance of Deja's list?",o:["It complains about teachers","It names an experience Mateo also has","It shows she is failing","It is a class assignment"],a:1,w:"She hands him a shared category, which is exactly what he lacked a word for."},
+     {q:"Why does Mateo add the number 6?",o:["He is ranking the teachers","He is joining her record with his own count","It is his class period","He is correcting her math"],a:1,w:"The list pairs a name with a number of days; adding his own is joining the record."},
+     {q:"What does <em>the silence at the table changed kind</em> mean?",o:["The table got louder","The exclusion became something closer to company","Deja left","Mateo stopped talking"],a:1,w:"It echoes the opening: the same absence of speech now carries a different meaning."}]},
+
+{d:"R",t:"Argument and Support Essay Set",tx:"<p><strong>Should high schools start later?</strong></p><p>The biological case is not seriously contested. Adolescent circadian rhythms shift during puberty, which makes it difficult for most teenagers to fall asleep before eleven. Districts that moved start times to 8:30 or later have reported improved attendance and a measurable drop in car accidents among student drivers.</p><p>The objection is logistical. A single bus fleet often serves elementary, middle, and high schools on staggered runs. Delaying the high school start by an hour can require additional buses and drivers \u2014 hundreds of thousands of dollars in a rural district \u2014 or it pushes elementary students onto buses before sunrise.</p><p>That objection is real, but it is an objection about scheduling, not about whether the change helps students. Districts have phased shifts in over several years. Others have simply swapped the elementary and high school runs. The cost is a design problem, and design problems have solutions that adolescent neurology does not.</p>",
+ it:[{q:"What is the writer's claim?",o:["Later start times are too expensive","High schools should start later despite logistical cost","Bus schedules should be eliminated","Sleep research is inconclusive"],a:1,w:"The final paragraph subordinates the cost objection and holds the position."},
+     {q:"How does the writer treat the opposing argument?",o:["Ignores it","States it fairly, then reclassifies it as a solvable problem","Dismisses it as false","Agrees and abandons the claim"],a:1,w:"He gives the objection a full paragraph, calls it real, then distinguishes logistics from merit."},
+     {q:"Which sentence best states the writer's strongest reasoning?",o:["Buses are expensive","Attendance improved in some districts","Cost is a design problem, but neurology is not","Teenagers stay up late"],a:2,w:"That line is the pivot: it explains why one obstacle can move and the other cannot."},
+     {q:"What kind of evidence does the second paragraph rely on?",o:["Scientific studies","Operational and financial constraints","Student interviews","Historical examples"],a:1,w:"It cites fleet scheduling, driver costs, and boarding times \u2014 all operational."}]},
+
+{d:"R",t:"Argument and Support Essay Set",ch:"bar2",tx:"<p><strong>A response: start times are the wrong fight</strong></p><p>Everyone agrees teenagers are tired. The question is what a district with a fixed budget should do about it, and here the later-start argument is weaker than it sounds.</p><p>Studies showing improved attendance come disproportionately from suburban districts with three bus fleets and the money for a fourth. In a rural district, the same policy consumes the budget line that would have paid for a second counselor or a late bus for after-school tutoring \u2014 both of which also improve attendance, and neither of which requires moving anything.</p><p>I am not arguing that adolescent sleep does not matter. I am arguing that when resources are finite, the right question is not <em>does this help</em> but <em>does this help most per dollar</em>. On that question, later start times have not made their case.</p>",
+ it:[{q:"What is this writer's central move?",o:["Denying the sleep research","Shifting the question from effectiveness to cost-effectiveness","Attacking suburban districts","Proposing earlier start times"],a:1,w:"The last paragraph names the shift explicitly: not <em>does this help</em> but <em>does this help most per dollar</em>."},
+     {q:"Why does the writer mention counselors and late buses?",o:["To show they are cheaper alternatives with similar benefits","To criticize current staffing","To explain bus routes","To praise rural districts"],a:0,w:"They are offered as competing uses of the same money that also raise attendance."},
+     {q:"What does this writer concede to the first essay?",o:["That the cost is manageable","That adolescent sleep genuinely matters","That start times should change","That rural districts are unusual"],a:1,w:"The opening of the last paragraph grants the premise before contesting the conclusion."}]},
+
+/* ---- WRITING: 6 tasks, 28 points ---- */
+{d:"W",t:"Discrete Editing Tasks",tx:"<p>Each question is independent. Choose the best edit.</p>",
+ it:[{q:"<em>Me and my partner has finished the lab.</em>",o:["My partner and I have finished the lab","Me and my partner have finished the lab","My partner and me has finished the lab","No change"],a:0,w:"Two fixes are needed: subject pronoun <em>I</em>, and plural verb <em>have</em>."},
+     {q:"<em>The teacher explained the assignment, we still had questions.</em>",o:["assignment; we still","assignment, but we still","assignment. We still had questions anyway","Both A and B are correct"],a:3,w:"A comma splice can be fixed with a semicolon or with a coordinating conjunction. Both work."},
+     {q:"<em>Walking into the room, the poster was already hanging.</em>",o:["Walking into the room, I saw the poster already hanging","The poster, walking into the room, was hanging","Walking into the room the poster hung already","No change"],a:0,w:"The modifier needs a person to attach to, or the poster appears to be walking."},
+     {q:"<em>She is more taller than her brother.</em>",o:["more tall","taller","most taller","more tallest"],a:1,w:"<em>Taller</em> is already comparative; adding <em>more</em> doubles the marker."},
+     {q:"<em>If I would have studied, I would have passed.</em>",o:["If I had studied","If I would study","If I study","No change"],a:0,w:"The <em>if</em> clause of a past unreal conditional takes <em>had</em>, not <em>would have</em>."}]},
+
+{d:"W",t:"Writing Questions Task",vis:"lab",tx:"<p>A student is drafting a paragraph for a science class. Answer the questions about the draft.</p><p><em>(1) Our group tested whether plants grow taller in blue light. (2) We used six plants. (3) Three got blue light and three got white light. (4) Blue light is a shorter wavelength. (5) After two weeks the blue-light plants were taller.</em></p>",
+ it:[{q:"Which sentence is least relevant to the paragraph's purpose?",o:["Sentence 2","Sentence 3","Sentence 4","Sentence 5"],a:2,w:"Sentence 4 gives background about wavelength but reports nothing about the experiment."},
+     {q:"Which transition best opens sentence 5?",o:["However,","In contrast,","After two weeks,","Nevertheless,"],a:2,w:"The relationship is sequential, not contrastive \u2014 the existing time phrase is already right."},
+     {q:"Which sentence would best conclude the paragraph?",o:["Plants are interesting to study","These results suggest blue light may increase growth rate","We enjoyed the project","Blue is a primary color"],a:1,w:"A conclusion should state what the data suggests, hedged appropriately."},
+     {q:"How could sentences 2 and 3 best be combined?",o:["We used six plants, three in blue light and three in white","We used six plants and we used blue light and white light","Six plants, three and three, were used","We used six plants; plants were in light"],a:0,w:"An appositive phrase carries the split without repeating the verb."},
+     {q:"Which revision makes sentence 1 more precise?",o:["We tested plants and light","Our group tested whether bean seedlings grow taller under blue light than under white light","We did an experiment about light","Our group looked at plants in light"],a:1,w:"It names the organism, the comparison, and the measure \u2014 all three vague spots."}]},
+
+{d:"W",t:"Storyboard",vis:"seq",max:4,
+ pr:"Look at the four pictures. Write the story they tell, in order. Use past tense, and connect the events so the reader understands why each one leads to the next. Write 6\u20138 sentences.",min:70,
+ g:"Cover all four pictures. Use time connectors (<em>first, then, by the time, finally</em>). Use the clocks: they carry the tension. Include at least one sentence about how the student felt and why.",
+ an:"Marcus's alarm went off at 7:40, twenty minutes later than he had set it. He pulled on his clothes and ran for the stop, but by the time he turned the corner the bus was already pulling away. He decided to run the rest of the way rather than call home. The clock on the corner read 8:05 when he passed it, and first period had started at eight. When he finally reached the classroom door at 8:15, the teacher was already writing on the board and every seat was full. He stood in the doorway for a second, embarrassed, because the whole room turned to look. It was not the lateness that bothered him so much as the attention."},
+
+{d:"W",t:"Respond to a Peer E-mail",vis:"email",max:4,
+ sr:[["From: Deja Whitfield","Hey \u2014 I'm putting together the group presentation slides for Friday and I want to make sure I don't step on your part. Are you covering the causes or the effects? Also, do you want me to make a slide for your sources, or will you do that? One more thing: can we meet Thursday after school, or is that bad for you?"]],
+ pr:"Write a reply to Deja's email. Answer all three of her questions and add one piece of useful information she did not ask for. Write 5\u20137 sentences.",min:60,
+ g:"Answer every question she asked \u2014 all three. Match her register: friendly but organized. Signal your structure so she can find the answers. Close with a clear next step.",
+ an:"Hi Deja \u2014 thanks for checking before you built everything. I'm covering the causes, so the effects are all yours. Go ahead and make the sources slide; I'll send you my three citations tonight so you can format them the same way as everyone else's. Thursday after school works for me, but I have to leave by 4:15 for work, so could we start right at 3:30? One thing you didn't ask about: Mr. Peterson said he wants the presentation to run under eight minutes, so we should probably time it once on Thursday. See you then."},
+
+{d:"W",t:"Construct a Claim",max:5,
+ sr:[["Source A","Adolescent circadian rhythms shift during puberty, making it biologically difficult for most teenagers to fall asleep before 11 p.m. Districts that moved start times to 8:30 a.m. or later reported improved attendance and a measurable drop in car accidents among student drivers."],["Source B","A single bus fleet often serves elementary, middle, and high schools on staggered runs. Delaying the high school start by an hour can require additional buses and drivers, costing rural districts hundreds of thousands of dollars, or it pushes elementary students onto buses before sunrise."]],
+ pr:"Using both sources, write a paragraph taking a position on whether high schools should start later. State your claim, support it with evidence from both sources, and respond to the strongest objection.",min:90,
+ g:"Claim in the first sentence. Cite both sources by name. Give the opposing side its best form before answering it \u2014 a weak version of the objection weakens your own paragraph. End with something that goes beyond restating the claim.",
+ an:"High schools should move to a later start time, though districts will need to plan carefully to afford it. Source A provides the strongest evidence: because adolescent sleep cycles shift during puberty, most teenagers physically cannot fall asleep early enough to get adequate rest on a 7:30 start, and districts that made the change saw better attendance and fewer student car accidents. Source B raises a serious obstacle \u2014 rural districts run one bus fleet across three school levels, so a later high school start can cost hundreds of thousands of dollars or force elementary students onto buses before sunrise. That objection deserves a real answer rather than a dismissal, because in a small district that money is genuinely not available. But the objection is about logistics, not about whether the change helps students, and logistics have more than one solution: a district could phase the shift in over several years or swap the elementary and high school runs instead of buying buses. The cost is a design problem. Adolescent neurology is not."},
+
+{d:"W",t:"Construct a Claim",ch:"line1",max:5,
+ pr:"Study the graph. Write a paragraph identifying the pattern in the data, naming the two low points, and proposing one reasonable explanation for the shape of the year. Make clear which parts are observation and which are your explanation.",min:80,
+ g:"Describe the trend before naming individual numbers. Use comparison language (<em>declined steadily, recovered, in contrast</em>). Mark your explanation as an explanation: <em>one likely reason is</em>, not <em>this happened because</em>.",
+ an:"The graph shows the monthly attendance rate at a sample school across one school year. Attendance starts high in August at 96 percent and declines gradually through the fall rather than dropping all at once. The two low points are December, at 84 percent, and May, at 83 percent, which is the lowest month of the year. Between them the rate recovers into the low nineties in January and February before slipping again through the spring. One likely reason for the December figure is illness combined with families traveling around the holidays, whereas the May decline probably reflects end-of-year absence after state testing has finished and students perceive less at stake. Both of those are explanations rather than findings \u2014 the graph shows when attendance falls, not why. What the data does establish is that attendance problems cluster at the two ends of the calendar instead of spreading evenly across it."},
+
+/* ---- SPEAKING: 4 tasks, 27 points ---- */
+{d:"S",t:"Observe and Report",vis:"cafeteria",
+ it:[{pr:"Look at the picture. Describe what you see in detail. Speak for 45 seconds.",max:4,prep:20,speak:45,
+   g:"Describe systematically \u2014 work across the picture rather than jumping. Name at least five specific things. Use present continuous verbs and prepositions of place.",
+   an:"The picture shows a school cafeteria during lunch. On the right there is a serving counter with a worker standing behind it, and above the counter a menu board that says TODAY with three lines written under it. Three students are standing in line in front of the counter, each carrying a tray and wearing a backpack. On the left side of the room a fourth student is sitting alone at a long table with a tray in front of him. The room is bright and the floor is a plain tile."},
+  {pr:"Now look at the second picture. Report on it to someone who cannot see it: what are these students doing, and what would you guess they are learning? Speak for 45 seconds.",vis:"workshop",max:4,prep:20,speak:45,
+   g:"Shift from listing to interpreting. Separate what you see from what you infer, and say which is which. Give the reason for every guess.",
+   an:"This picture shows two students working at a long bench in what looks like a shop class. Both are wearing hard hats, there is a pegboard of hand tools on the wall behind them, and lumber is stacked on the floor. One of them is holding a measuring tape. I would guess they are learning construction skills \u2014 measuring and cutting, and job site safety, which is why the hard hats are on even though they are indoors. I would also guess this is a class rather than a job, because the tools are arranged on a board for everyone to share rather than belonging to one worker."}]},
+
+{d:"S",t:"Compare Pictures",vis:"compare",
+ it:[{pr:"Compare Picture A and Picture B. Explain what each environment costs the student working in it, then argue for which better supports sustained academic work. Speak for 60 seconds.",max:5,prep:30,speak:60,
+   g:"Do not simply list differences \u2014 explain what each difference costs. Use comparative structures (<em>whereas, by contrast, unlike</em>). Concede one genuine advantage of the option you argue against.",
+   an:"Both pictures show a student working at a table, but the conditions around them are almost opposite. In Picture A the student is at a library desk with a lamp, a stack of books within reach, and no one else in the frame. By contrast, Picture B shows a kitchen table with a television playing, a phone sitting face up beside the notebook, and another person walking through. Each of those is an interruption waiting to happen, and the real cost is not the seconds lost but the time it takes to find your place again afterward. I would argue Picture A better supports sustained work, because that environment removes decisions instead of adding them. That said, Picture B has one genuine advantage: the student is near family, which matters if you are watching a younger sibling, or if the library closes before your work is finished. For a long assignment, though, I would take the quiet."}]},
+
+{d:"S",t:"Language Arts Presentation",
+ it:[{pr:"You heard a presentation explaining how cells produce energy. Summarize it for a classmate who was absent. Include the main idea and at least two supporting details. Speak for 60 seconds.",max:4,prep:30,speak:60,
+   g:"Main idea in one sentence first. Order the details logically. Use reporting language (<em>the speaker explained, according to the presentation</em>). Add nothing that was not in the talk.",
+   an:"The presentation explained how cells get the energy they need to function. The main point is that structures called mitochondria act like power plants inside almost every cell. According to the speaker, mitochondria take sugar from the food we eat, combine it with oxygen, and produce a molecule called ATP. The cell then uses ATP the way we use money \u2014 it spends it on moving, growing, and repairing itself. Two details stood out. First, muscle cells contain far more mitochondria than other cells because they demand so much more energy. Second, when someone asked about training, the speaker said endurance training actually increases mitochondrial density, which is part of why trained athletes tire more slowly."},
+  {pr:"Explain to a ninth grader with no work experience how to prepare for a job interview. Give the steps in order and explain why each one matters. Speak for 60 seconds.",max:4,prep:30,speak:60,
+   g:"Sequence with transitions (<em>before, next, after that, finally</em>). Give a reason for at least two steps, not just the step. Keep the audience in mind \u2014 assume no prior knowledge.",
+   an:"Before the interview, find out what the company actually does \u2014 look at their website or ask someone who works there. That matters because a manager can tell within a minute whether you did any homework. Next, think of two or three stories about times you solved a problem or helped somebody, even if it happened at school. Interviewers almost always ask for an example, and it is very hard to invent one on the spot. After that, decide what you will wear and lay it out the night before so you are not making decisions while you are already nervous. Finally, plan to arrive about ten minutes early. Being early gives you time to settle down, and it quietly shows that you can manage your own schedule, which is one of the main things they are trying to find out about you."}]},
+
+{d:"S",t:"Analyze a Visual and a Claim Argument",ch:"donut",
+ it:[{pr:"Study the graph. A district administrator claims: \u201cSince most of our English learners speak Spanish, hiring one bilingual Spanish-speaking aide will meet the needs of our EL population.\u201d Evaluate that claim using the data. Speak for 45 seconds.",max:3,prep:25,speak:45,
+   g:"State whether the claim is fully supported, partly supported, or unsupported. Cite a specific figure. Name what the data does <em>not</em> tell you.",
+   an:"The claim is only partly supported. The data does show that Spanish is the largest group at 62 percent, so a Spanish-speaking aide would reach the majority. But 38 percent of the EL population speaks something else \u2014 Vietnamese at 14 percent, Arabic at 9 percent, and other languages at 15 percent. In a district of, say, 850 English learners, that is more than 300 students the plan does not reach at all. The graph also tells you nothing about proficiency levels or grade spread, so it cannot tell you how much support any of these students actually need. I would say the aide is a reasonable first hire, but calling it sufficient goes past what this data can show."},
+  {pr:"Now make the strongest possible argument for the administrator's position, using the same data. Then say what would change your mind. Speak for 45 seconds.",max:3,prep:25,speak:45,
+   g:"Argue in good faith \u2014 the strongest version, not a caricature. Use a figure. Then name a specific piece of evidence that would defeat your own argument.",
+   an:"The strongest case for the administrator is this: with a single hire and a limited budget, 62 percent coverage is by far the best return available. No other single language reaches even 15 percent, so any alternative hire would serve fewer students. Concentrating the resource where the need is densest is a defensible use of scarce money, and the remaining students can be supported through interpretation services rather than a full-time position. What would change my mind is data on proficiency levels. If the Vietnamese and Arabic speakers turned out to be concentrated at the lowest levels, they would need far more direct support per student than the Spanish speakers, and the raw percentages would be misleading about where the actual need sits."}]}
+];
+
+/* ================= RUBRIC ================= */
+var RB={
+ 3:[[3,"Fully addresses the task with clear, appropriate language. Ideas are connected and supported."],[2,"Partly addresses the task. Ideas present but thin or loosely supported."],[1,"Minimal response. Task largely unaddressed."],[0,"No response, or no relevant language produced."]],
+ 4:[[4,"Fully develops the task with precise, varied academic language. Well organized. Errors do not interfere with meaning."],[3,"Addresses the task with adequate detail and mostly appropriate language. Clear organization. Some errors, meaning intact."],[2,"Addresses part of the task. General vocabulary; errors sometimes obscure meaning."],[1,"Short, simple phrases. Limited detail; frequent errors."],[0,"No response, or no relevant language produced."]],
+ 5:[[5,"Fully develops the task with precise, varied academic language and clear reasoning throughout. Errors, if any, do not interfere."],[4,"Develops the task with adequate detail and mostly appropriate academic language. Organization is clear."],[3,"Addresses part of the task. Ideas present but thin or loosely connected. Vocabulary general."],[2,"Short or simple response with limited detail. Frequent errors."],[1,"Isolated words or memorized phrases. Task largely unaddressed."],[0,"No response, or no relevant language produced."]]
+};
+function passMark(max){return Math.ceil(max*0.6);}
+
+/* ================= STATE ================= */
+var mode="practice",supports=true,clockOn=false,dom="L",released=0,streak=0,best=0;
+var R={},Q={},F=null,ftimer=null;
+
+function flat(){var a=[];FORM.forEach(function(tk,ti){(tk.it||[tk]).forEach(function(item,ii){a.push({ti:ti,ii:ii,d:tk.d,tk:tk,item:item});});});return a;}
+var ALL=flat();
+function key(ti,ii){return ti+"."+ii;}
+function isSR(x){return !!x.item.o;}
+function maxPts(x){return isSR(x)?1:(x.item.max||x.tk.max||4);}
+
+function init(){
+  R={};Q={};streak=0;
+  ALL.forEach(function(x){R[key(x.ti,x.ii)]={st:"open",tries:0,pick:null,score:null,first:null,flag:false,text:"",ord:x.item.o?x.item.o.map(function(_,k){return k;}):null};});
+  DOM.forEach(function(d){Q[d]={q:ALL.filter(function(x){return x.d===d;}).map(function(x){return key(x.ti,x.ii);}),pos:0};});
+  dom="L";
+}
+function rec(k){return R[k];}
+function byKey(k){var p=k.split(".");return ALL.filter(function(x){return x.ti==+p[0]&&x.ii==+p[1];})[0];}
+function inDom(d){return ALL.filter(function(x){return x.d===d;});}
+function ptsPossible(d){var t=0;inDom(d).forEach(function(x){t+=maxPts(x);});return t;}
+function ptsEarned(d){var t=0;inDom(d).forEach(function(x){var r=rec(key(x.ti,x.ii));
+  if(r.st==="open"||r.st==="released")return;
+  t+= isSR(x)?(r.first===true?1:0):(r.score||0);});return t;}
+function scoredCount(d){return inDom(d).filter(function(x){var r=rec(key(x.ti,x.ii));return r.st!=="open"&&r.st!=="released";}).length;}
+function domCleared(d){return inDom(d).every(function(x){var s=rec(key(x.ti,x.ii)).st;return s==="mastered"||s==="released";});}
+function owedN(d){return inDom(d).filter(function(x){return rec(key(x.ti,x.ii)).st==="owed";}).length;}
+function taskCount(d){var s={};FORM.forEach(function(t,i){if(t.d===d)s[i]=1;});return Object.keys(s).length;}
+function band(p){return p>=.85?5:p>=.70?4:p>=.55?3:p>=.35?2:1;}
+function level(d){if(!scoredCount(d))return null;
+  var poss=0;inDom(d).forEach(function(x){var r=rec(key(x.ti,x.ii));if(r.st!=="open"&&r.st!=="released")poss+=maxPts(x);});
+  return poss?band(ptsEarned(d)/poss):null;}
+function determ(){var lv=DOM.map(level);
+  if(lv.indexOf(null)>-1)return null;
+  if(lv.every(function(v){return v>=4;}))return{l:"Proficient",w:"Level 4 or 5 in all four domains."};
+  if(lv.every(function(v){return v<=2;}))return{l:"Emerging",w:"Level 1 or 2 in all four domains."};
+  return{l:"Progressing",w:"Held at Progressing by the lowest domain: "+BP[DOM[lv.indexOf(Math.min.apply(null,lv))]].label+"."};}
+function taskState(ti){
+  var items=ALL.filter(function(x){return x.ti===ti;});
+  var done=items.filter(function(x){var st=rec(key(x.ti,x.ii)).st;return st==="mastered"||st==="released";}).length;
+  return {done:done,total:items.length};
+}
+function boardHTML(){
+  var cleared=0,h='';
+  FORM.forEach(function(t,i){
+    var st=taskState(i),cls="chip";
+    if(st.done===st.total){cls+=" done";cleared++;}
+    else if(st.done)cls+=" part";
+    h+='<div class="'+cls+'" title="'+BP[t.d].label+' \u00b7 '+t.t+' \u2014 '+st.done+' of '+st.total+' cleared"></div>';
+  });
+  return {n:cleared,html:h};
+}
+function bump(ok,pts){
+  if(ok){streak++;if(streak>best)best=streak;if(pts)pop("+"+pts);}else streak=0;
+}
+function pop(txt){
+  var c=document.querySelector(".card");if(!c)return;
+  var e=document.createElement("div");e.className="pop";e.textContent=txt;
+  c.appendChild(e);setTimeout(function(){e.parentNode&&e.parentNode.removeChild(e);},1200);
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function $(i){return document.getElementById(i);}
+
+/* ================= CHROME ================= */
+var NOTE={practice:"Practice runs one domain at a time with immediate feedback. A missed item returns with the choices reordered until it is right; a constructed response below the 60% cut returns for revision.",
+ form:"Form delivers the full blueprint in test order \u2014 31 tasks, 116 score points \u2014 with no feedback until the end. The real ELPA21 is untimed, so the pacing clock is optional."};
+function chrome(){
+  $("note").textContent=NOTE[mode]+(supports?" Supports are on: sentence frames and transcripts are available.":" Supports are off: no frames, and transcripts stay locked.");
+  $("mP").setAttribute("aria-pressed",mode==="practice");$("mF").setAttribute("aria-pressed",mode==="form");
+  $("sOn").setAttribute("aria-pressed",supports);$("sOff").setAttribute("aria-pressed",!supports);
+  $("tOn").setAttribute("aria-pressed",clockOn);$("tOff").setAttribute("aria-pressed",!clockOn);
+  var g=$("grid");g.innerHTML="";
+  DOM.forEach(function(d){
+    var lv=level(d),e=ptsEarned(d),p=ptsPossible(d),c=document.createElement("div");c.className="dc";
+    c.innerHTML='<div class="dn"><span class="dl">'+BP[d].label+'</span><span class="dv">'+(lv?"L"+lv:"\u2014")+'</span></div>'
+     +'<div class="dm">'+e+' / '+p+' pts &middot; '+taskCount(d)+' tasks &middot; '+scoredCount(d)+'/'+inDom(d).length+' scored</div>'
+     +'<div class="meter"><i style="width:'+Math.round(e/p*100)+'%"></i><u style="left:70%"></u></div>';
+    g.appendChild(c);
+  });
+  var b=boardHTML();
+  $("board").innerHTML='<div class="bhead"><span>Task board \u00b7 31 blueprint tasks</span><span>'+b.n+' of 31 cleared'+(best?' \u00b7 best streak '+best:'')+'</span></div><div class="chips">'+b.html+'</div>';
+  var sk=$("stk");sk.innerHTML='Streak <b>'+streak+'</b>';sk.className="streak"+(streak>=3?" hot":"");
+  var dt=determ();
+  $("dv").textContent=dt?dt.l:"Not yet scored";
+  $("dw").textContent=dt?dt.w:(DOM.filter(function(d){return level(d)===null;}).length+" domain(s) not yet started.");
+  var n=$("nav");n.innerHTML="";
+  DOM.forEach(function(d){
+    var b=document.createElement("button");b.className="nb";b.setAttribute("role","tab");b.setAttribute("aria-selected",d===dom);
+    if(mode==="form")b.disabled=true;
+    var ow=owedN(d),cl=ow?"cnt owe":(domCleared(d)?"cnt ok":"cnt");
+    b.innerHTML=BP[d].label+' <span class="'+cl+'">'+(mode==="form"?BP[d].pts+" pts":(ow?ow+" owed":ptsEarned(d)+"/"+ptsPossible(d)))+'</span>';
+    b.onclick=function(){dom=d;draw();};
+    n.appendChild(b);
+  });
+}
+
+/* ================= SPEECH ================= */
+var plays=0,talking=false;
+function say(sc,btn,ctr){
+  var SS=window.speechSynthesis;
+  if(!SS||typeof SS.speak!=="function"||typeof window.SpeechSynthesisUtterance!=="function"){
+    ctr.textContent="No speech voice available on this device \u2014 open the transcript instead.";
+    btn.disabled=true;return;}
+  if(talking){SS.cancel();talking=false;btn.textContent="\u25B6 Play audio";return;}
+  SS.cancel();talking=true;plays++;btn.textContent="\u25A0 Stop";ctr.textContent="Play "+plays+" of 2";
+  sc.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p[1]);u.rate=supports?.86:.98;u.pitch=i%2?1.07:.95;u.lang="en-US";
+    if(i===sc.length-1)u.onend=function(){talking=false;btn.textContent="\u25B6 Play audio";
+      if(plays>=2){btn.disabled=true;ctr.textContent="Both plays used.";}};
+    SS.speak(u);});
+}
+function vis(k){var s=SC[k];return '<figure class="figure">'+s.f()+'<figcaption>'+s.c+'</figcaption></figure>';}
+function stimulus(x){var tk=x.tk||x,it=x.item||{},h="";
+ var v=it.vis||tk.vis; if(v)h+=vis(v);
+ var c=it.ch||tk.ch; if(c)h+='<figure class="figure">'+chart(c)+'</figure>';
+ if(tk.tx)h+='<div class="stim">'+tk.tx+'</div>';
+ if(tk.sr)h+=tk.sr.map(function(s){return '<div class="stim"><p><span class="sp">'+s[0]+'</span></p><p>'+s[1]+'</p></div>';}).join("");
+ return h;}
+function optHTML(x,r,reveal){
+ if(!r.ord)r.ord=x.item.o.map(function(_,k){return k;});
+ return '<ul class="opts">'+r.ord.map(function(oi,pos){var c="opt";
+   if(reveal){if(oi===x.item.a)c+=" ri";else if(oi===r.pick)c+=" wr";}
+   else if(r.pick===oi)c+=" sel";
+   return '<li><button class="'+c+'" data-o="'+oi+'"'+(reveal?" disabled":"")+'><span class="mk">'+"ABCD"[pos]+'</span><span>'+x.item.o[oi]+'</span></button></li>';}).join("")
+  +'</ul><div class="fb hidden" id="fb"></div>';}
+function crHTML(x,r,showRubric){
+ var it=x.item,mx=maxPts(x),h="";
+ if(supports)h+='<div class="sf"><b>Sentence frames</b>'+frames(x)+'</div>';
+ h+='<div class="fb gb"><span class="tg2">What a top-band response does</span>'+(it.g||x.tk.g)+'</div>';
+ if(it.prep){
+  h+='<div class="tm"><span class="ck" id="ck">0:'+String(it.prep).padStart(2,"0")+'</span><span class="ph" id="ph">Prepare</span>'
+   +'<button class="btn y" id="go">Start prep time</button><button class="btn g s" id="rs">Reset</button></div>'
+   +'<p style="font-size:13.5px;color:var(--slate);margin:0 0 10px">Speak aloud, or record on a phone so a teacher can score it.</p>'
+   +'<textarea id="ta" placeholder="Optional: type notes or a transcript of what you said."></textarea><div class="mt"><span id="wc">0 words</span><span>Notes are optional for speaking tasks.</span></div>';
+ }else{
+  h+='<textarea id="ta" placeholder="Type your response here."></textarea><div class="mt"><span id="wc">0 words</span><span id="gt">Minimum '+it.min+' words before scoring unlocks.</span></div>';
+ }
+ if(showRubric){
+  var cut=passMark(mx);
+  h+='<div class="rub"><h3>Score this response &middot; 0\u2013'+mx+' &middot; '+mx+' score point'+(mx>1?"s":"")+' on the blueprint</h3>'
+   +RB[mx].map(function(p){return '<div class="rl'+(p[0]<cut?" lo":"")+(r.score===p[0]?" on":"")+'" data-l="'+p[0]+'"><span class="n">'+p[0]+'</span><span class="d">'+p[1]+(p[0]<cut?' <strong style="color:var(--owed)">&middot; returns for revision</strong>':"")+'</span></div>';}).join("")
+   +'</div><div class="rs"><span class="lbl">Assign a score:</span>'
+   +RB[mx].map(function(p){return p[0];}).sort(function(a,b){return a-b;}).map(function(n){return '<button class="sb" data-s="'+n+'" aria-pressed="'+(r.score===n)+'"'+(it.min?" disabled":"")+'>'+n+'</button>';}).join("")
+   +'<button class="btn g s" id="an" style="margin-left:6px">Show a top-band model</button></div>'
+   +'<div class="anch hidden" id="anch"><span class="tg2">Model response</span><p>'+(it.an||x.tk.an)+'</p></div>';
+ }
+ return h;}
+function frames(x){
+ var t=x.tk.t;
+ var F={"Storyboard":"First, ______ . Then ______ . By the time ______ , ______ . Finally, ______ . He felt ______ because ______ .",
+  "Respond to a Peer E-mail":"Hi ______ &mdash; thanks for ______ . To answer your first question, ______ . As for ______ , ______ . ______ works for me, but ______ . One thing you didn't ask about: ______ .",
+  "Construct a Claim":"I claim that ______ . Source A supports this because ______ . Source B raises the objection that ______ . That objection matters, but ______ . What this means is ______ .",
+  "Observe and Report":"In the picture I can see ______ . On the left there is ______ , and on the right ______ . I think ______ , because ______ .",
+  "Compare Pictures":"Both pictures show ______ . However, in Picture A ______ , whereas in Picture B ______ . The cost of that difference is ______ . I would argue ______ , although ______ .",
+  "Language Arts Presentation":"The presentation explained ______ . The main point is ______ . According to the speaker, ______ . One detail that stood out is ______ .",
+  "Analyze a Visual and a Claim Argument":"The claim is ______ supported. The data shows ______ . However, the graph does not tell us ______ . I would say ______ ."};
+ return F[t]||"State your main point first. Then give evidence. Then explain what the evidence shows.";}
+
+/* ================= ROUTER ================= */
+function draw(){
+  chrome();
+  $("fbar").innerHTML=(mode==="form"&&F&&!F.done)?fbarHTML():"";
+  if(mode==="form"){F?(F.done?formReport():formItem()):formIntro();return;}
+  if(domCleared(dom)){domDone();return;}
+  var q=Q[dom].q;if(!q.length){domDone();return;}
+  practiceItem(q[Math.min(Q[dom].pos,q.length-1)]);
+}
+function paint(h){var c=document.createElement("div");c.className="card";c.innerHTML=h;var s=$("stage");s.innerHTML="";s.appendChild(c);}
+
+/* ================= PRACTICE ================= */
+function practiceItem(k){
+  var x=byKey(k),r=rec(k),tk=x.tk;
+  plays=0;if(window.speechSynthesis)speechSynthesis.cancel();talking=false;
+  var nSub=(tk.it||[tk]).length;
+  var h='<div class="eb"><span class="tk">'+tk.t+'</span><span class="dt">/</span><span>'+BP[x.d].label+'</span>'
+   +'<span class="dt">/</span><span class="bg p">'+maxPts(x)+' pt'+(maxPts(x)>1?"s":"")+'</span>'
+   +(nSub>1?'<span class="dt">/</span><span>part '+(x.ii+1)+' of '+nSub+'</span>':"")
+   +'<span class="bg '+(r.tries?"r":"n")+'">'+(r.tries?"Return \u00b7 attempt "+(r.tries+1):"New")+'</span></div>';
+  if(tk.sc){
+    if(x.item.vis||tk.vis)h+=vis(x.item.vis||tk.vis);
+    h+='<div class="ac"><button class="btn" id="pl">\u25B6 Play audio</button>'
+     +(supports?'<button class="btn g s" id="tr">Show transcript</button>':'')
+     +'<span class="pl" id="pc">You may play the audio twice.</span></div>'
+     +(supports?'<div class="stim hidden" id="scr">'+tk.sc.map(function(p){return '<p><span class="sp">'+p[0]+':</span> '+p[1]+'</p>';}).join("")+'</div>':'');
+    h+='<h2 class="pr">'+x.item.q+'</h2>'+optHTML(x,r,false);
+  }else if(isSR(x)){
+    h+=stimulus(x)+'<h2 class="pr">'+x.item.q+'</h2>'+optHTML(x,r,false);
+  }else{
+    h+='<h2 class="pr">'+x.item.pr+'</h2>'+stimulus(x);
+    if(r.tries&&r.score!==null&&r.score<passMark(maxPts(x)))
+      h+='<div class="fb ow"><span class="tg2">Returned for revision \u00b7 scored '+r.score+' of '+maxPts(x)+'</span>Raise it to at least '+passMark(maxPts(x))+'. Add the element the prompt asked for that the response left out, and make one general word specific.</div>';
+    h+=crHTML(x,r,true);
+  }
+  var ow=owedN(dom),left=inDom(dom).filter(function(y){var s=rec(key(y.ti,y.ii)).st;return s!=="mastered"&&s!=="released";}).length;
+  h+='<div class="pg"><button class="btn w s" id="rel">Teacher release</button>'
+   +'<span class="ps">'+left+' item'+(left!==1?"s":"")+' left in '+BP[dom].label+(ow?' \u00b7 <b>'+ow+' owed</b>':"")+'</span>'
+   +'<button class="btn" id="nx" disabled>Continue \u2192</button></div>';
+  paint(h);wireCommon(x,r);wirePractice(x,r,k);
+}
+function wireCommon(x,r){
+  var tk=x.tk;
+  if(tk.sc){
+    $("pl").onclick=function(e){say(tk.sc,e.currentTarget||$("pl"),$("pc"));};
+    if(supports&&$("tr"))$("tr").onclick=function(e){var s=$("scr");s.classList.toggle("hidden");
+      (e.currentTarget||$("tr")).textContent=s.classList.contains("hidden")?"Show transcript":"Hide transcript";};
+  }
+  if(!isSR(x)&&$("ta")){
+    var ta=$("ta"),min=x.item.min;
+    ta.value=r.text||"";
+    ta.oninput=function(){r.text=ta.value;
+      var w=ta.value.trim().split(/\s+/).filter(Boolean).length;
+      $("wc").textContent=w+(w===1?" word":" words");
+      if(min&&$("gt")){var ok=w>=min;
+        $("gt").innerHTML=ok?"Length requirement met \u2014 scoring unlocked.":'<span class="sh">'+(min-w)+' more words needed.</span>';
+        Array.prototype.slice.call(document.querySelectorAll(".sb")).forEach(function(b){b.disabled=!ok;});}};
+    if(r.text)ta.oninput();
+  }
+  if(x.item.prep&&$("go")){
+    var t=null,it=x.item;
+    $("go").onclick=function(){clearInterval(t);var left=it.prep,ph="prep";
+      $("ph").textContent="Prepare";$("ph").classList.remove("live");$("go").disabled=true;
+      var tick=function(){$("ck").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+        if(left<=0){if(ph==="prep"){ph="sp";left=it.speak;$("ph").textContent="Speak now";$("ph").classList.add("live");}
+          else{clearInterval(t);$("ph").textContent="Time";$("ph").classList.remove("live");$("go").disabled=false;return;}}
+        left--;};
+      tick();t=setInterval(tick,1000);};
+    $("rs").onclick=function(){clearInterval(t);$("ck").textContent="0:"+String(it.prep).padStart(2,"0");
+      $("ph").textContent="Prepare";$("ph").classList.remove("live");$("go").disabled=false;};
+  }
+  if($("an"))$("an").onclick=function(e){var a=$("anch");a.classList.toggle("hidden");
+    (e.currentTarget||$("an")).textContent=a.classList.contains("hidden")?"Show a top-band model":"Hide model";};
+}
+function wirePractice(x,r,k){
+  var nx=$("nx");
+  nx.onclick=function(){advance(k);};
+  $("rel").onclick=function(){
+    if(typeof confirm==="function"&&!confirm("Release this item without mastery?\n\nIt is excluded from the domain score and printed as RELEASED on the report."))return;
+    r.st="released";released++;dropQ(k);draw();};
+  if(isSR(x)){
+    Array.prototype.slice.call(document.querySelectorAll(".opt")).forEach(function(b){
+      b.onclick=function(){
+        var pick=+b.getAttribute("data-o"),right=pick===x.item.a;
+        r.pick=pick;r.tries++;if(r.first===null)r.first=right;
+        Array.prototype.slice.call(document.querySelectorAll(".opt")).forEach(function(o){o.disabled=true;
+          var oi=+o.getAttribute("data-o");
+          if(oi===x.item.a)o.className="opt ri";else if(oi===pick)o.className="opt wr";});
+        var fb=$("fb");fb.classList.remove("hidden");
+        if(right){r.st="mastered";fb.className="fb ok";
+          fb.innerHTML='<span class="tg2">Correct \u00b7 1 point'+(streak>=2?' \u00b7 '+(streak+1)+' in a row':'')+'</span>'+x.item.w;
+          nx.textContent="Continue \u2192";bump(true,1);}
+        else{r.st="owed";fb.className="fb no";fb.innerHTML='<span class="tg2">Not yet \u00b7 this item returns</span>'+x.item.w;
+          nx.textContent="Continue \u2014 item returns \u2192";bump(false);}
+        nx.disabled=false;chrome();};
+    });
+    return;
+  }
+  Array.prototype.slice.call(document.querySelectorAll(".sb")).forEach(function(b){
+    b.onclick=function(){
+      var s=+b.getAttribute("data-s"),mx=maxPts(x);r.score=s;r.tries++;
+      if(r.first===null)r.first=s>=passMark(mx);
+      Array.prototype.slice.call(document.querySelectorAll(".sb")).forEach(function(o){o.setAttribute("aria-pressed",+o.getAttribute("data-s")===s);});
+      Array.prototype.slice.call(document.querySelectorAll(".rl")).forEach(function(y){
+        if(+y.getAttribute("data-l")===s)y.className="rl on";else y.className="rl"+(+y.getAttribute("data-l")<passMark(mx)?" lo":"");});
+      if(s>=passMark(mx)){r.st="mastered";nx.textContent="Continue \u2192";bump(true,s);}
+      else{r.st="owed";nx.textContent="Continue \u2014 returns for revision \u2192";bump(false);}
+      nx.disabled=false;chrome();};
+  });
+}
+function dropQ(k){Q[dom].q=Q[dom].q.filter(function(y){return y!==k;});if(Q[dom].pos>=Q[dom].q.length)Q[dom].pos=0;}
+function advance(k){
+  var r=rec(k);
+  if(r.st==="mastered"||r.st==="released")dropQ(k);
+  else{Q[dom].q=Q[dom].q.filter(function(y){return y!==k;});
+    if(r.ord)shuffle(r.ord);
+    Q[dom].q.push(k);if(Q[dom].pos>=Q[dom].q.length)Q[dom].pos=0;}
+  draw();
+}
+function domDone(){
+  var nd=DOM.filter(function(d){return !domCleared(d);})[0];
+  var items=inDom(dom),ft=items.filter(function(x){return rec(key(x.ti,x.ii)).first===true;}).length;
+  var rl=items.filter(function(x){return rec(key(x.ti,x.ii)).st==="released";}).length;
+  var tries=items.reduce(function(a,x){return a+rec(key(x.ti,x.ii)).tries;},0);
+  var h='<div class="rep"><div class="eb"><span class="tk">'+BP[dom].label+' cleared</span></div><h2>Every item resolved.</h2>'
+   +'<p style="color:var(--slate);font-size:14.5px;margin:0;max-width:66ch">'+ft+' of '+items.length+' met the cut on the first attempt'
+   +(rl?', and '+rl+(rl>1?' were':' was')+' teacher-released':'')+'. The level below is computed from score points earned on <em>first</em> attempts \u2014 returning and getting it right clears the gate but does not raise the level.</p>'
+   +'<div class="rg"><div class="rc"><div class="k">Domain level</div><div class="v">L'+(level(dom)||"\u2014")+'</div><div class="s">'+ptsEarned(dom)+' of '+ptsPossible(dom)+' pts</div></div>'
+   +'<div class="rc"><div class="k">Blueprint</div><div class="v">'+taskCount(dom)+'</div><div class="s">tasks &middot; target '+BP[dom].tasks+'</div></div>'
+   +'<div class="rc"><div class="k">First attempt</div><div class="v">'+Math.round(ft/items.length*100)+'%</div><div class="s">'+ft+' of '+items.length+'</div></div>'
+   +'<div class="rc"><div class="k">Total attempts</div><div class="v">'+tries+'</div><div class="s">across '+items.length+' items</div></div></div>';
+  h+= nd?'<div class="pg"><span class="ps">Next gate: '+BP[nd].label+'</span><button class="btn" id="g2">Open '+BP[nd].label+' \u2192</button></div></div>'
+       :'<div class="nx"><ul style="margin:0;padding-left:18px"><li>All four domains cleared \u2014 the full 116-point blueprint is resolved.</li><li>Switch to <strong>Form</strong> and run it cold in one sitting.</li></ul></div><div class="pg"><span class="ps">Practice complete</span><button class="btn y" id="g2">Go to Form mode \u2192</button></div></div>';
+  $("stage").innerHTML=h;
+  $("g2").onclick=nd?function(){dom=nd;draw();}:function(){setMode("form");};
+}
+
+/* ================= FORM ================= */
+function formIntro(){
+  var h='<div class="rep"><div class="eb"><span class="tk">Form mode</span><span class="dt">/</span><span>Grade band 9\u201312</span></div>'
+   +'<h2>Full blueprint form</h2><p style="color:var(--slate);font-size:14.5px;margin:0;max-width:68ch">Thirty-one tasks delivered in domain order, 116 score points. Selected-response items score automatically; Writing and Speaking responses are collected and scored from the rubric on the review screen.</p>'
+   +'<div class="rg">'+DOM.map(function(d){return '<div class="rc"><div class="k">'+BP[d].label+'</div><div class="v">'+BP[d].pts+'</div><div class="s">'+BP[d].tasks+' tasks &middot; '+inDom(d).length+' items</div></div>';}).join("")+'</div>'
+   +'<div class="nx"><ul style="margin:0;padding-left:18px">'
+   +'<li>The operational ELPA21 is <strong>untimed</strong>. The pacing clock is off unless you turn it on, and is a practice aid only.</li>'
+   +'<li>Listening audio allows two plays per task. Transcripts are locked during the form.</li>'
+   +'<li>You can move back and flag items within a domain section.</li></ul></div>'
+   +'<div class="pg"><span class="ps">Ready</span><button class="btn y" id="st">Begin the form \u2192</button></div></div>';
+  $("stage").innerHTML=h;$("st").onclick=startForm;
+}
+function startForm(){
+  mode="form";init();
+  F={list:ALL.map(function(x){return key(x.ti,x.ii);}),pos:0,done:false,left:0};
+  enterSec(0);draw();
+}
+function secBounds(){var d=byKey(F.list[F.pos]).d,a=0,b=F.list.length-1;
+ for(var i=0;i<F.list.length;i++){if(byKey(F.list[i]).d===d){a=i;break;}}
+ for(var j=F.list.length-1;j>=0;j--){if(byKey(F.list[j]).d===d){b=j;break;}}
+ return [a,b];}
+var SECMIN={L:15,R:25,W:30,S:15};
+function enterSec(p){
+  clearInterval(ftimer);
+  F.left=SECMIN[byKey(F.list[p]).d]*60;
+  if(!clockOn)return;
+  ftimer=setInterval(function(){F.left--;var e=$("cd");
+    if(e){e.textContent=fmt(F.left);e.className=F.left<=60?"cd low":"cd";}
+    if(F.left<=0){clearInterval(ftimer);var b=secBounds()[1];
+      if(b>=F.list.length-1)endForm();else{F.pos=b+1;enterSec(F.pos);draw();}}},1000);
+}
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function endForm(){clearInterval(ftimer);F.done=true;draw();if(window.scrollTo)window.scrollTo(0,0);}
+function fbarHTML(){
+  var d=byKey(F.list[F.pos]).d,b=secBounds(),n=F.pos-b[0]+1,t=b[1]-b[0]+1;
+  return '<div class="fbar"><div><div class="s1">Section \u00b7 '+BP[d].label+'</div><div class="s2">Item '+n+' of '+t+' \u00b7 '+(F.pos+1)+' of '+F.list.length+' overall</div></div>'
+   +(clockOn?'<div style="text-align:right"><div class="cd" id="cd">'+fmt(F.left)+'</div><div class="s2" style="font-size:11px">pacing clock</div></div>'
+     :'<div style="text-align:right"><div class="s2">Untimed</div></div>')
+   +'</div><div class="trk"><i style="width:'+Math.round((F.pos+1)/F.list.length*100)+'%"></i></div>';
+}
+function formItem(){
+  var k=F.list[F.pos],x=byKey(k),r=rec(k),tk=x.tk;
+  plays=0;if(window.speechSynthesis)speechSynthesis.cancel();talking=false;
+  var nSub=(tk.it||[tk]).length;
+  var h='<div class="eb"><span class="tk">'+tk.t+'</span><span class="dt">/</span><span>'+BP[x.d].label+'</span>'
+   +'<span class="dt">/</span><span class="bg p">'+maxPts(x)+' pt'+(maxPts(x)>1?"s":"")+'</span>'
+   +(nSub>1?'<span class="dt">/</span><span>part '+(x.ii+1)+' of '+nSub+'</span>':"")
+   +(r.flag?'<span class="bg f">Flagged</span>':'')+'</div>';
+  if(tk.sc){
+    if(x.item.vis||tk.vis)h+=vis(x.item.vis||tk.vis);
+    h+='<div class="ac"><button class="btn" id="pl">\u25B6 Play audio</button><span class="pl" id="pc">You may play the audio twice.</span></div>';
+    h+='<h2 class="pr">'+x.item.q+'</h2>'+optHTML(x,r,false);
+  }else if(isSR(x)){
+    h+=stimulus(x)+'<h2 class="pr">'+x.item.q+'</h2>'+optHTML(x,r,false);
+  }else{
+    h+='<h2 class="pr">'+x.item.pr+'</h2>'+stimulus(x)+crHTML(x,r,false)
+     +'<p style="font-size:13px;color:var(--slate);margin:12px 0 0">Scored after the form ends.</p>';
+  }
+  var b=secBounds();
+  h+='<div class="pg"><div style="display:flex;gap:8px;flex-wrap:wrap">'
+   +'<button class="btn g s" id="pv"'+(F.pos<=b[0]?" disabled":"")+'>\u2190 Back</button>'
+   +'<button class="btn w s" id="fl">'+(r.flag?"Unflag":"Flag for review")+'</button></div>'
+   +'<button class="btn" id="fn">'+(F.pos>=F.list.length-1?"Finish the form \u2192":(F.pos===b[1]?"End section \u2192":"Next \u2192"))+'</button></div>';
+  paint(h);wireCommon(x,r);
+  if(isSR(x))Array.prototype.slice.call(document.querySelectorAll(".opt")).forEach(function(btn){
+    btn.onclick=function(){r.pick=+btn.getAttribute("data-o");r.st="answered";r.first=(r.pick===x.item.a);r.tries=1;
+      Array.prototype.slice.call(document.querySelectorAll(".opt")).forEach(function(o){
+        o.className="opt"+(+o.getAttribute("data-o")===r.pick?" sel":"");});};});
+  $("fl").onclick=function(){r.flag=!r.flag;draw();};
+  $("pv").onclick=function(){if(F.pos>b[0]){F.pos--;draw();}};
+  $("fn").onclick=function(){
+    if(F.pos>=F.list.length-1){endForm();return;}
+    if(F.pos===b[1]){F.pos++;enterSec(F.pos);}else F.pos++;
+    draw();if(window.scrollTo)window.scrollTo(0,0);};
+}
+function formReport(){
+  ALL.forEach(function(x){var r=rec(key(x.ti,x.ii));if(isSR(x)&&r.st==="open"){r.st="answered";r.first=false;r.tries=1;}});
+  var dt=determ(),unscored=ALL.filter(function(x){return !isSR(x)&&rec(key(x.ti,x.ii)).score===null;}).length;
+  var h='<div class="rep"><div class="eb"><span class="tk">Form report</span><span class="dt">/</span><span>116-point blueprint</span></div>'
+   +'<h2>'+(dt?dt.l:"Awaiting "+unscored+" constructed-response score"+(unscored!==1?"s":""))+'</h2>'
+   +'<p style="color:var(--slate);font-size:14.5px;margin:0;max-width:68ch">'+(dt?dt.w:"Listening and Reading scored automatically. Score the collected Writing and Speaking responses below to complete the determination.")+'</p>'
+   +'<div class="rg">'+DOM.map(function(d){return '<div class="rc"><div class="k">'+BP[d].label+'</div><div class="v">'+(level(d)?"L"+level(d):"\u2014")+'</div><div class="s">'+ptsEarned(d)+' / '+ptsPossible(d)+' pts</div></div>';}).join("")+'</div>';
+  DOM.forEach(function(d){
+    h+='<div class="rev"><h3>'+BP[d].label+' &middot; item review</h3>';
+    inDom(d).forEach(function(x){
+      var r=rec(key(x.ti,x.ii));
+      if(isSR(x)){
+        var p=r.pick===null?'<span class="pill sk">No answer</span>':(r.first?'<span class="pill ok">Correct</span>':'<span class="pill no">Incorrect</span>');
+        h+='<div class="rr"><div class="rh">'+p+(r.flag?'<span class="pill fl">Flagged</span>':'')+'<span style="font-size:11px;color:var(--slate);text-transform:uppercase;letter-spacing:.09em">'+x.tk.t+'</span></div>'
+         +'<div class="rq">'+x.item.q+'</div><div class="rw"><strong>Correct:</strong> '+x.item.o[x.item.a]
+         +(r.pick!==null&&!r.first?' &nbsp;&middot;&nbsp; <strong>Chose:</strong> '+x.item.o[r.pick]:'')+'</div><div class="rw">'+x.item.w+'</div></div>';
+      }else{
+        var mx=maxPts(x);
+        h+='<div class="rr"><div class="rh">'+(r.score!==null?'<span class="pill ok">'+r.score+' / '+mx+'</span>':'<span class="pill sk">Needs scoring</span>')
+         +(r.flag?'<span class="pill fl">Flagged</span>':'')+'<span style="font-size:11px;color:var(--slate);text-transform:uppercase;letter-spacing:.09em">'+x.tk.t+'</span></div>'
+         +'<div class="rq">'+x.item.pr+'</div>'
+         +(r.text?'<div class="rw" style="white-space:pre-wrap;border-left:2px solid var(--line);padding-left:10px;margin-top:8px">'+r.text.replace(/</g,"&lt;")+'</div>':'<div class="rw">No text collected.</div>')
+         +'<div class="rs">'+RB[mx].map(function(p){return p[0];}).sort(function(a,b){return a-b;}).map(function(n){return '<button class="sb fs" data-k="'+key(x.ti,x.ii)+'" data-s="'+n+'" aria-pressed="'+(r.score===n)+'">'+n+'</button>';}).join("")+'</div>'
+         +'<div class="rw" style="margin-top:8px"><strong>Top-band model:</strong> '+(x.item.an||x.tk.an)+'</div></div>';
+      }
+    });
+    h+='</div>';
+  });
+  h+='<div class="pg"><button class="btn g" id="tp">Send misses to Practice \u2192</button><button class="btn" id="rt">Run the form again</button></div></div>';
+  $("stage").innerHTML=h;
+  Array.prototype.slice.call(document.querySelectorAll(".sb.fs")).forEach(function(b){
+    b.onclick=function(){var k=b.getAttribute("data-k"),s=+b.getAttribute("data-s"),x=byKey(k);
+      rec(k).score=s;rec(k).st="answered";rec(k).first=s>=passMark(maxPts(x));
+      formReport();};});
+  $("rt").onclick=function(){startForm();};
+  $("tp").onclick=function(){
+    DOM.forEach(function(d){Q[d]={q:[],pos:0};});
+    ALL.forEach(function(x){var k=key(x.ti,x.ii),r=rec(k);
+      if(r.first===true)r.st="mastered";
+      else{r.st="owed";r.tries=0;r.score=null;r.first=null;Q[x.d].q.push(k);}});
+    mode="practice";F=null;clearInterval(ftimer);
+    dom=(DOM.filter(function(d){return !domCleared(d);})[0])||"L";
+    draw();};
+}
+
+/* ================= TOGGLES ================= */
+$("mP").onclick=function(){setMode("practice");};
+$("mF").onclick=function(){setMode("form");};
+$("sOn").onclick=function(){supports=true;draw();};
+$("sOff").onclick=function(){supports=false;draw();};
+$("tOn").onclick=function(){clockOn=true;if(mode==="form"&&F&&!F.done)enterSec(F.pos);draw();};
+$("tOff").onclick=function(){clockOn=false;clearInterval(ftimer);draw();};
+function setMode(m){
+  if(m===mode){draw();return;}
+  if(mode==="form"&&F&&!F.done&&typeof confirm==="function"&&!confirm("Leave the form? This attempt is discarded."))return;
+  clearInterval(ftimer);F=null;mode=m;init();draw();
+}
+init();draw();
+</script>
+</body>
+</html>
